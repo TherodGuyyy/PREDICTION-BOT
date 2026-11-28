@@ -20599,6 +20599,36 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "2c88915ffaa6bb3ceec2e53c0fdfb932",
+      "date": "2026-11-27",
+      "player_a": "Alicia Herrero Linana",
+      "player_b": "Julia Riera",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "06b55ecc8874fc98df1a83782a27bbd6",
+      "date": "2026-11-27",
+      "player_a": "Guiomar Maristany Zuleta De Reales",
+      "player_b": "Varvara Lepchenko",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "0abf09d61e17e3e6dc4c1da389031797",
+      "date": "2026-11-27",
+      "player_a": "Veronika Erjavec",
+      "player_b": "Julia Riera",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
