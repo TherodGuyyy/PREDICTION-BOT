@@ -20639,6 +20639,156 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "d09f48e73335f3caecfb9192e38cc50a",
+      "date": "2026-11-30",
+      "player_a": "Elena Pridankina",
+      "player_b": "Valentina Ryser",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "7dfb6c3bf0b1415662f942499f1bde2b",
+      "date": "2026-11-30",
+      "player_a": "Sarah Iliev",
+      "player_b": "Jenny Lim",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "d461ea28de947d4929ad6a146ec80032",
+      "date": "2026-11-30",
+      "player_a": "Darya Astakhova",
+      "player_b": "Zhang Shuai",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "36fe9abe5c4bd9716b984a417d9221ee",
+      "date": "2026-11-30",
+      "player_a": "Anna-Lena Friedsam",
+      "player_b": "Lisa Pigato",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "53db56f4715565d35cd49d8f15c81101",
+      "date": "2026-11-30",
+      "player_a": "Marie Vogt",
+      "player_b": "Tania Varela",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c28b36d7233b2a76dd50d5320d8f66f6",
+      "date": "2026-11-30",
+      "player_a": "Fernanda Labrana",
+      "player_b": "Rafaella Bernal",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "6fb88fe40469f40cc000842836623c2a",
+      "date": "2026-11-30",
+      "player_a": "Alexandra Osborne",
+      "player_b": "Ana Isabel Martin Morales",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "eecda231c80d35bc92ab4e8883764fd5",
+      "date": "2026-11-30",
+      "player_a": "Lea Ma",
+      "player_b": "Polona Hercog",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "085e8f6813f2be953b81d471a95e4cfb",
+      "date": "2026-11-30",
+      "player_a": "Zhibek Kulambayeva",
+      "player_b": "Martina Colmegna",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "3144a92ad1eb6c0bb1afc8e14f9db9fc",
+      "date": "2026-11-30",
+      "player_a": "Darya Khamutsianskaya",
+      "player_b": "Jessika Ponchet",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "97cca26a9cdde00cb44fab62cf180361",
+      "date": "2026-11-30",
+      "player_a": "Abigail Rencheli",
+      "player_b": "Dulce Maria Villarreal",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "313c588bb1712e9fbae8f6f69489213e",
+      "date": "2026-11-30",
+      "player_a": "Sonay Kartal",
+      "player_b": "Barbora Palicova",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "ea4616de0605dfc31f789db4bc185ee8",
+      "date": "2026-11-30",
+      "player_a": "Manon Leonard",
+      "player_b": "Teodora Kostovic",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "445001da335ab16796b062fbafdd67fb",
+      "date": "2026-11-30",
+      "player_a": "Valentina Vargas",
+      "player_b": "Laura Pigossi",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "ab199372765623fbd4f1cd3fcce17fac",
+      "date": "2026-11-30",
+      "player_a": "Aran Teixido Garcia",
+      "player_b": "Carolina Alves",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
