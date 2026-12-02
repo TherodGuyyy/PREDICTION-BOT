@@ -20789,6 +20789,196 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "4aac88d76c018ab4684331076ff2fdbe",
+      "date": "2026-12-01",
+      "player_a": "Samira De Stefano",
+      "player_b": "Mina Hodzic",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "e0e7fdf414073bf4a6ea0875613ea290",
+      "date": "2026-12-01",
+      "player_a": "Rositsa Dencheva",
+      "player_b": "Weronika Falkowska",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "ca5f66768c8a264177e7397fc0bc3b88",
+      "date": "2026-12-01",
+      "player_a": "Lidia Encheva",
+      "player_b": "Greet Minnen",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "9c507e41280e341ca60c2e71532cc899",
+      "date": "2026-12-01",
+      "player_a": "Elsa Jacquemot",
+      "player_b": "Liv Boulard",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "2b3a34803ddae529184c975f344b0d78",
+      "date": "2026-12-01",
+      "player_a": "Aliona Falei",
+      "player_b": "Alice Soulie",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "37db3dd006bf16f9385dfcdca16ffd82",
+      "date": "2026-12-01",
+      "player_a": "Ipek Oz",
+      "player_b": "Bianca Jolie Fernandez",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "a4025f4590ce00c56bd41211e5daec7b",
+      "date": "2026-12-01",
+      "player_a": "Julia Riera",
+      "player_b": "Justina Gonzalez Daniele",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "84093fded1a7506603ea2e275bbefa99",
+      "date": "2026-12-01",
+      "player_a": "Fernanda Labrana",
+      "player_b": "Lourdes Ayala",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "90e98576571878165e1dd369c4655a2d",
+      "date": "2026-12-01",
+      "player_a": "Daria Egorova",
+      "player_b": "Darja Semenistaja",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "3856c4eb8551a2b6e2c5c343405899d5",
+      "date": "2026-12-01",
+      "player_a": "Tatjana Maria",
+      "player_b": "Sol Ailin Larraya Guidi",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "dbfe423c34e30b03542a5213931d1c7f",
+      "date": "2026-12-01",
+      "player_a": "Ayana Akli",
+      "player_b": "Diletta Cherubini",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "ef948764a847363564b92de5a9996175",
+      "date": "2026-12-01",
+      "player_a": "Clervie Ngounoue",
+      "player_b": "Clara Burel",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "a9b5ab3f1a50570a36472026c2f5d0db",
+      "date": "2026-12-01",
+      "player_a": "Varvara Lepchenko",
+      "player_b": "Abigail Rencheli",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "d011b540d6566f9946704f0cb5db759a",
+      "date": "2026-12-01",
+      "player_a": "Marie Vogt",
+      "player_b": "Camila Romero",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "8dd301e29cb7d2f7fadce85bc8ecd41b",
+      "date": "2026-12-01",
+      "player_a": "Miriana Tona",
+      "player_b": "Despina Papamichail",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "99788e8f25529ad66938bb83a4edb232",
+      "date": "2026-12-01",
+      "player_a": "Vivian Wolff",
+      "player_b": "Valeriya Strakhova",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c4d9ff580fa5e7a38e2d89e3daeea797",
+      "date": "2026-12-01",
+      "player_a": "Alice Tubello",
+      "player_b": "Oceane Dodin",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "896bacd74049a4dcd64989ade31056d1",
+      "date": "2026-12-01",
+      "player_a": "Mell Reasco Gonzalez",
+      "player_b": "Alexandra Osborne",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "12d2cd2c0ff4c9cc95b25ad0b57df100",
+      "date": "2026-12-01",
+      "player_a": "Veronika Podrez",
+      "player_b": "Mariam Bolkvadze",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
