@@ -21079,6 +21079,146 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "6229243d04e1e5dfaba29354882af040",
+      "date": "2026-12-03",
+      "player_a": "Abigail Rencheli",
+      "player_b": "Diletta Cherubini",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "be9a021090dbedcccb5b4d4ef29d71e1",
+      "date": "2026-12-03",
+      "player_a": "Fernanda Labrana",
+      "player_b": "Darja Semenistaja",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "f7106a0c63300c5410254a98ff0ff967",
+      "date": "2026-12-03",
+      "player_a": "Valeriya Strakhova",
+      "player_b": "Mell Reasco Gonzalez",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "f9d2cca76319fed722d8997ba7beadd6",
+      "date": "2026-12-03",
+      "player_a": "Marie Vogt",
+      "player_b": "Miriana Tona",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "39af29a99d1a38dfc50d95b83bacf6b0",
+      "date": "2026-12-03",
+      "player_a": "Tatjana Maria",
+      "player_b": "Laura Pigossi",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "5c04e4665a8140db3456b7e831ab5ec3",
+      "date": "2026-12-03",
+      "player_a": "Katarina Zavatska",
+      "player_b": "Clara Burel",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "41618eabd995ea247fc3410712f21d98",
+      "date": "2026-12-03",
+      "player_a": "Elsa Jacquemot",
+      "player_b": "Aliona Falei",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "650d17ca4b5b62489c099419dae09ef1",
+      "date": "2026-12-03",
+      "player_a": "Mina Hodzic",
+      "player_b": "Zhang Shuai",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "1c6837c5d9cc6b9c981e874851a61c44",
+      "date": "2026-12-03",
+      "player_a": "Valeriya Strakhova",
+      "player_b": "Anastasia Zolotareva",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "412a7983636e05189e4e965bab6af32f",
+      "date": "2026-12-03",
+      "player_a": "Diletta Cherubini",
+      "player_b": "Darja Semenistaja",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "b7d3b975e18552519559f854e1fb1bb7",
+      "date": "2026-12-03",
+      "player_a": "Aliona Falei",
+      "player_b": "Elena Pridankina",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "0ccae8c4239f2e03f3fc1a451f257980",
+      "date": "2026-12-03",
+      "player_a": "Laura Pigossi",
+      "player_b": "Marie Vogt",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "1b8f60aa51848495188e52a2ce6ac2e1",
+      "date": "2026-12-03",
+      "player_a": "Julia Riera",
+      "player_b": "Ipek Oz",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "5984d0fad671dda38214d762a4204ceb",
+      "date": "2026-12-03",
+      "player_a": "Sonay Kartal",
+      "player_b": "Clara Burel",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
