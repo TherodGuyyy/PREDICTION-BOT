@@ -21269,6 +21269,26 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "a09255670a2b0b7b30f6ebcf70de1c69",
+      "date": "2026-12-05",
+      "player_a": "Clara Burel",
+      "player_b": "Aliona Falei",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "d74f42701f717ae98a6fcb23af2bd6e1",
+      "date": "2026-12-05",
+      "player_a": "Ipek Oz",
+      "player_b": "Darja Semenistaja",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
