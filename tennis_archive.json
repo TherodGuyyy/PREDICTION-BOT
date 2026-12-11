@@ -21329,6 +21329,46 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "a6eaa06df0594ca5a66a9a57152f4c01",
+      "date": "2026-12-10",
+      "player_a": "Rei Sakamoto",
+      "player_b": "Pierluigi Basile",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "5c83a241c990ace82acb98de5ce53812",
+      "date": "2026-12-10",
+      "player_a": "Moise Kouame",
+      "player_b": "Jan Kumstat",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "110d3616499234e7684a3760288207c8",
+      "date": "2026-12-10",
+      "player_a": "Federico Cina",
+      "player_b": "Joel Josef Schwaerzler",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "f68cab66a826072e3f3976e0e03b7f3e",
+      "date": "2026-12-10",
+      "player_a": "Martin Landaluce",
+      "player_b": "Darwin Blanch",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
