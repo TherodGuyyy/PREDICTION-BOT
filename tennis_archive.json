@@ -21429,6 +21429,56 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "c2cd68d08e446da61498b6f6129caaba",
+      "date": "2026-12-13",
+      "player_a": "Martin Landaluce",
+      "player_b": "Darwin Blanch",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "912c1942f7d2eb353cf511d8135b2625",
+      "date": "2026-12-13",
+      "player_a": "Aneta Kucmova",
+      "player_b": "Min Liu",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "7b0b1e63212731650cd715c919904ce9",
+      "date": "2026-12-13",
+      "player_a": "Mina Hodzic",
+      "player_b": "Liv Boulard",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c91eea1f639c3931e8bb0adae06b9092",
+      "date": "2026-12-13",
+      "player_a": "Aneta Laboutkova",
+      "player_b": "Ekaterina Kazionova",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "d040ac9380a01be74ee87d0d2007e1d9",
+      "date": "2026-12-13",
+      "player_a": "Diana Martynov",
+      "player_b": "Tina Smith",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true

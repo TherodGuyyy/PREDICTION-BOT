@@ -27377,7 +27377,12 @@
      "market_prob": null,
      "period": "full",
      "pick": "away",
-     "prob": 0.615
+     "prob": 0.615,
+     "result": {
+      "actual_away": 115,
+      "actual_home": 105,
+      "outcome": "hit"
+     }
     },
     {
      "id": "full:points",
@@ -27386,14 +27391,31 @@
      "period": "full",
      "pred_away": 110,
      "pred_home": 106,
-     "pred_total": 216.3
+     "pred_total": 216.3,
+     "result": {
+      "actual_away": 115,
+      "actual_home": 105,
+      "actual_total": 220,
+      "margin_error": -6,
+      "outcome": "scored",
+      "total_error": 3.6999999999999886
+     }
     },
     {
      "id": "h1:winner",
      "kind": "winner",
      "period": "h1",
      "pick": "away",
-     "prob": 0.591
+     "prob": 0.591,
+     "result": {
+      "actual_away": 47,
+      "actual_home": 55,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Boston Celtics scored far fewer than expected (47 vs about 56): their offence or the opponent's defence was better than our numbers said."
+      ]
+     }
     },
     {
      "id": "h1:points",
@@ -27401,14 +27423,32 @@
      "period": "h1",
      "pred_away": 56,
      "pred_home": 54,
-     "pred_total": 110.4
+     "pred_total": 110.4,
+     "result": {
+      "actual_away": 47,
+      "actual_home": 55,
+      "actual_total": 102,
+      "margin_error": 10,
+      "outcome": "scored",
+      "total_error": -8.400000000000006
+     }
     },
     {
      "id": "h2:winner",
      "kind": "winner",
      "period": "h2",
      "pick": "home",
-     "prob": 0.512
+     "prob": 0.512,
+     "result": {
+      "actual_away": 68,
+      "actual_home": 50,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Lost by a lot: the form gap we relied on did not show up.",
+       "Boston Celtics scored far more than expected (68 vs about 52): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "h2:points",
@@ -27416,14 +27456,31 @@
      "period": "h2",
      "pred_away": 52,
      "pred_home": 53,
-     "pred_total": 104.8
+     "pred_total": 104.8,
+     "result": {
+      "actual_away": 68,
+      "actual_home": 50,
+      "actual_total": 118,
+      "margin_error": -19,
+      "outcome": "scored",
+      "total_error": 13.200000000000003
+     }
     },
     {
      "id": "q1:winner",
      "kind": "winner",
      "period": "q1",
      "pick": "away",
-     "prob": 0.532
+     "prob": 0.532,
+     "result": {
+      "actual_away": 23,
+      "actual_home": 29,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Boston Celtics scored far fewer than expected (23 vs about 28): their offence or the opponent's defence was better than our numbers said."
+      ]
+     }
     },
     {
      "id": "q1:points",
@@ -27431,14 +27488,32 @@
      "period": "q1",
      "pred_away": 28,
      "pred_home": 27,
-     "pred_total": 55.4
+     "pred_total": 55.4,
+     "result": {
+      "actual_away": 23,
+      "actual_home": 29,
+      "actual_total": 52,
+      "margin_error": 7,
+      "outcome": "scored",
+      "total_error": -3.3999999999999986
+     }
     },
     {
      "id": "q2:winner",
      "kind": "winner",
      "period": "q2",
      "pick": "away",
-     "prob": 0.518
+     "prob": 0.518,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 26,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Lost by a few points: close to a coin flip, mostly luck.",
+       "Boston Celtics scored far fewer than expected (24 vs about 28): their offence or the opponent's defence was better than our numbers said."
+      ]
+     }
     },
     {
      "id": "q2:points",
@@ -27446,14 +27521,27 @@
      "period": "q2",
      "pred_away": 28,
      "pred_home": 27,
-     "pred_total": 55.0
+     "pred_total": 55.0,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 26,
+      "actual_total": 50,
+      "margin_error": 3,
+      "outcome": "scored",
+      "total_error": -5.0
+     }
     },
     {
      "id": "q3:winner",
      "kind": "winner",
      "period": "q3",
      "pick": "away",
-     "prob": 0.502
+     "prob": 0.502,
+     "result": {
+      "actual_away": 44,
+      "actual_home": 22,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q3:points",
@@ -27461,14 +27549,27 @@
      "period": "q3",
      "pred_away": 28,
      "pred_home": 28,
-     "pred_total": 56.3
+     "pred_total": 56.3,
+     "result": {
+      "actual_away": 44,
+      "actual_home": 22,
+      "actual_total": 66,
+      "margin_error": -22,
+      "outcome": "scored",
+      "total_error": 9.700000000000003
+     }
     },
     {
      "id": "q4:winner",
      "kind": "winner",
      "period": "q4",
      "pick": "home",
-     "prob": 0.543
+     "prob": 0.543,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 28,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q4:points",
@@ -27476,7 +27577,15 @@
      "period": "q4",
      "pred_away": 24,
      "pred_home": 25,
-     "pred_total": 48.5
+     "pred_total": 48.5,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 28,
+      "actual_total": 52,
+      "margin_error": 3,
+      "outcome": "scored",
+      "total_error": 3.5
+     }
     }
    ],
    "game_date": "2026-12-13",
@@ -27499,9 +27608,13 @@
     }
    },
    "matchup": "Boston Celtics @ Brooklyn Nets",
-   "result": null,
+   "result": {
+    "away_score": 115,
+    "home_score": 105,
+    "overtime": false
+   },
    "run_date": "2026-12-13",
-   "status": "pending"
+   "status": "graded"
   },
   "21718259": {
    "away": "Toronto Raptors",
@@ -27512,7 +27625,12 @@
      "market_prob": null,
      "period": "full",
      "pick": "home",
-     "prob": 0.509
+     "prob": 0.509,
+     "result": {
+      "actual_away": 110,
+      "actual_home": 116,
+      "outcome": "hit"
+     }
     },
     {
      "id": "full:points",
@@ -27521,14 +27639,30 @@
      "period": "full",
      "pred_away": 113,
      "pred_home": 114,
-     "pred_total": 226.8
+     "pred_total": 226.8,
+     "result": {
+      "actual_away": 110,
+      "actual_home": 116,
+      "actual_total": 226,
+      "margin_error": 5,
+      "outcome": "scored",
+      "total_error": -0.8000000000000114
+     }
     },
     {
      "id": "h1:winner",
      "kind": "winner",
      "period": "h1",
      "pick": "away",
-     "prob": 0.576
+     "prob": 0.576,
+     "result": {
+      "actual_away": 54,
+      "actual_home": 59,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them."
+      ]
+     }
     },
     {
      "id": "h1:points",
@@ -27536,14 +27670,27 @@
      "period": "h1",
      "pred_away": 56,
      "pred_home": 55,
-     "pred_total": 111.0
+     "pred_total": 111.0,
+     "result": {
+      "actual_away": 54,
+      "actual_home": 59,
+      "actual_total": 113,
+      "margin_error": 6,
+      "outcome": "scored",
+      "total_error": 2.0
+     }
     },
     {
      "id": "h2:winner",
      "kind": "winner",
      "period": "h2",
      "pick": "home",
-     "prob": 0.623
+     "prob": 0.623,
+     "result": {
+      "actual_away": 56,
+      "actual_home": 57,
+      "outcome": "hit"
+     }
     },
     {
      "id": "h2:points",
@@ -27551,14 +27698,32 @@
      "period": "h2",
      "pred_away": 57,
      "pred_home": 59,
-     "pred_total": 115.8
+     "pred_total": 115.8,
+     "result": {
+      "actual_away": 56,
+      "actual_home": 57,
+      "actual_total": 113,
+      "margin_error": -1,
+      "outcome": "scored",
+      "total_error": -2.799999999999997
+     }
     },
     {
      "id": "q1:winner",
      "kind": "winner",
      "period": "q1",
      "pick": "away",
-     "prob": 0.528
+     "prob": 0.528,
+     "result": {
+      "actual_away": 26,
+      "actual_home": 27,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Lost by a few points: close to a coin flip, mostly luck.",
+       "Toronto Raptors scored far fewer than expected (26 vs about 29): their offence or the opponent's defence was better than our numbers said."
+      ]
+     }
     },
     {
      "id": "q1:points",
@@ -27566,14 +27731,32 @@
      "period": "q1",
      "pred_away": 29,
      "pred_home": 28,
-     "pred_total": 56.8
+     "pred_total": 56.8,
+     "result": {
+      "actual_away": 26,
+      "actual_home": 27,
+      "actual_total": 53,
+      "margin_error": 2,
+      "outcome": "scored",
+      "total_error": -3.799999999999997
+     }
     },
     {
      "id": "q2:winner",
      "kind": "winner",
      "period": "q2",
      "pick": "away",
-     "prob": 0.508
+     "prob": 0.508,
+     "result": {
+      "actual_away": 28,
+      "actual_home": 32,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Lost by a few points: close to a coin flip, mostly luck.",
+       "Oklahoma City Thunder scored far more than expected (32 vs about 27): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "q2:points",
@@ -27581,14 +27764,32 @@
      "period": "q2",
      "pred_away": 27,
      "pred_home": 27,
-     "pred_total": 54.2
+     "pred_total": 54.2,
+     "result": {
+      "actual_away": 28,
+      "actual_home": 32,
+      "actual_total": 60,
+      "margin_error": 4,
+      "outcome": "scored",
+      "total_error": 5.799999999999997
+     }
     },
     {
      "id": "q3:winner",
      "kind": "winner",
      "period": "q3",
      "pick": "home",
-     "prob": 0.586
+     "prob": 0.586,
+     "result": {
+      "actual_away": 34,
+      "actual_home": 26,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Oklahoma City Thunder scored far fewer than expected (26 vs about 31): their offence or the opponent's defence was better than our numbers said.",
+       "Toronto Raptors scored far more than expected (34 vs about 29): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "q3:points",
@@ -27596,14 +27797,27 @@
      "period": "q3",
      "pred_away": 29,
      "pred_home": 31,
-     "pred_total": 60.1
+     "pred_total": 60.1,
+     "result": {
+      "actual_away": 34,
+      "actual_home": 26,
+      "actual_total": 60,
+      "margin_error": -10,
+      "outcome": "scored",
+      "total_error": -0.10000000000000142
+     }
     },
     {
      "id": "q4:winner",
      "kind": "winner",
      "period": "q4",
      "pick": "home",
-     "prob": 0.555
+     "prob": 0.555,
+     "result": {
+      "actual_away": 22,
+      "actual_home": 31,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q4:points",
@@ -27611,7 +27825,15 @@
      "period": "q4",
      "pred_away": 27,
      "pred_home": 28,
-     "pred_total": 55.8
+     "pred_total": 55.8,
+     "result": {
+      "actual_away": 22,
+      "actual_home": 31,
+      "actual_total": 53,
+      "margin_error": 8,
+      "outcome": "scored",
+      "total_error": -2.799999999999997
+     }
     }
    ],
    "game_date": "2026-12-13",
@@ -27634,9 +27856,13 @@
     }
    },
    "matchup": "Toronto Raptors @ Oklahoma City Thunder",
-   "result": null,
+   "result": {
+    "away_score": 110,
+    "home_score": 116,
+    "overtime": false
+   },
    "run_date": "2026-12-13",
-   "status": "pending"
+   "status": "graded"
   },
   "21718260": {
    "away": "Detroit Pistons",
@@ -27647,7 +27873,15 @@
      "market_prob": null,
      "period": "full",
      "pick": "away",
-     "prob": 0.515
+     "prob": 0.515,
+     "result": {
+      "actual_away": 108,
+      "actual_home": 122,
+      "outcome": "miss",
+      "reasons": [
+       "Indiana Pacers scored far more than expected (122 vs about 109): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "full:points",
@@ -27656,14 +27890,31 @@
      "period": "full",
      "pred_away": 109,
      "pred_home": 109,
-     "pred_total": 217.8
+     "pred_total": 217.8,
+     "result": {
+      "actual_away": 108,
+      "actual_home": 122,
+      "actual_total": 230,
+      "margin_error": 14,
+      "outcome": "scored",
+      "total_error": 12.199999999999989
+     }
     },
     {
      "id": "h1:winner",
      "kind": "winner",
      "period": "h1",
      "pick": "away",
-     "prob": 0.563
+     "prob": 0.563,
+     "result": {
+      "actual_away": 53,
+      "actual_home": 64,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Indiana Pacers scored far more than expected (64 vs about 54): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "h1:points",
@@ -27671,14 +27922,27 @@
      "period": "h1",
      "pred_away": 55,
      "pred_home": 54,
-     "pred_total": 108.7
+     "pred_total": 108.7,
+     "result": {
+      "actual_away": 53,
+      "actual_home": 64,
+      "actual_total": 117,
+      "margin_error": 12,
+      "outcome": "scored",
+      "total_error": 8.299999999999997
+     }
     },
     {
      "id": "h2:winner",
      "kind": "winner",
      "period": "h2",
      "pick": "home",
-     "prob": 0.588
+     "prob": 0.588,
+     "result": {
+      "actual_away": 55,
+      "actual_home": 58,
+      "outcome": "hit"
+     }
     },
     {
      "id": "h2:points",
@@ -27686,14 +27950,33 @@
      "period": "h2",
      "pred_away": 54,
      "pred_home": 55,
-     "pred_total": 109.1
+     "pred_total": 109.1,
+     "result": {
+      "actual_away": 55,
+      "actual_home": 58,
+      "actual_total": 113,
+      "margin_error": 2,
+      "outcome": "scored",
+      "total_error": 3.9000000000000057
+     }
     },
     {
      "id": "q1:winner",
      "kind": "winner",
      "period": "q1",
      "pick": "home",
-     "prob": 0.546
+     "prob": 0.546,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 23,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Lost by a few points: close to a coin flip, mostly luck.",
+       "Indiana Pacers scored far fewer than expected (23 vs about 28): their offence or the opponent's defence was better than our numbers said.",
+       "Detroit Pistons scored far fewer than expected (24 vs about 27): their offence or the opponent's defence was better than our numbers said."
+      ]
+     }
     },
     {
      "id": "q1:points",
@@ -27701,14 +27984,31 @@
      "period": "q1",
      "pred_away": 27,
      "pred_home": 28,
-     "pred_total": 54.5
+     "pred_total": 54.5,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 23,
+      "actual_total": 47,
+      "margin_error": -2,
+      "outcome": "scored",
+      "total_error": -7.5
+     }
     },
     {
      "id": "q2:winner",
      "kind": "winner",
      "period": "q2",
      "pick": "away",
-     "prob": 0.571
+     "prob": 0.571,
+     "result": {
+      "actual_away": 29,
+      "actual_home": 41,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Indiana Pacers scored far more than expected (41 vs about 27): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "q2:points",
@@ -27716,14 +28016,27 @@
      "period": "q2",
      "pred_away": 28,
      "pred_home": 27,
-     "pred_total": 54.2
+     "pred_total": 54.2,
+     "result": {
+      "actual_away": 29,
+      "actual_home": 41,
+      "actual_total": 70,
+      "margin_error": 13,
+      "outcome": "scored",
+      "total_error": 15.799999999999997
+     }
     },
     {
      "id": "q3:winner",
      "kind": "winner",
      "period": "q3",
      "pick": "home",
-     "prob": 0.5
+     "prob": 0.5,
+     "result": {
+      "actual_away": 28,
+      "actual_home": 29,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q3:points",
@@ -27731,14 +28044,27 @@
      "period": "q3",
      "pred_away": 29,
      "pred_home": 29,
-     "pred_total": 57.5
+     "pred_total": 57.5,
+     "result": {
+      "actual_away": 28,
+      "actual_home": 29,
+      "actual_total": 57,
+      "margin_error": 1,
+      "outcome": "scored",
+      "total_error": -0.5
+     }
     },
     {
      "id": "q4:winner",
      "kind": "winner",
      "period": "q4",
      "pick": "home",
-     "prob": 0.608
+     "prob": 0.608,
+     "result": {
+      "actual_away": 27,
+      "actual_home": 29,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q4:points",
@@ -27746,7 +28072,15 @@
      "period": "q4",
      "pred_away": 25,
      "pred_home": 27,
-     "pred_total": 51.5
+     "pred_total": 51.5,
+     "result": {
+      "actual_away": 27,
+      "actual_home": 29,
+      "actual_total": 56,
+      "margin_error": 0,
+      "outcome": "scored",
+      "total_error": 4.5
+     }
     }
    ],
    "game_date": "2026-12-13",
@@ -27769,9 +28103,13 @@
     }
    },
    "matchup": "Detroit Pistons @ Indiana Pacers",
-   "result": null,
+   "result": {
+    "away_score": 108,
+    "home_score": 122,
+    "overtime": false
+   },
    "run_date": "2026-12-13",
-   "status": "pending"
+   "status": "graded"
   },
   "21718261": {
    "away": "Houston Rockets",
@@ -27782,7 +28120,13 @@
      "market_prob": null,
      "period": "full",
      "pick": "away",
-     "prob": 0.568
+     "prob": 0.568,
+     "result": {
+      "actual_away": 107,
+      "actual_home": 115,
+      "outcome": "miss",
+      "reasons": []
+     }
     },
     {
      "id": "full:points",
@@ -27791,14 +28135,27 @@
      "period": "full",
      "pred_away": 115,
      "pred_home": 113,
-     "pred_total": 228.3
+     "pred_total": 228.3,
+     "result": {
+      "actual_away": 107,
+      "actual_home": 115,
+      "actual_total": 222,
+      "margin_error": 10,
+      "outcome": "scored",
+      "total_error": -6.300000000000011
+     }
     },
     {
      "id": "h1:winner",
      "kind": "winner",
      "period": "h1",
      "pick": "home",
-     "prob": 0.5
+     "prob": 0.5,
+     "result": {
+      "actual_away": 53,
+      "actual_home": 55,
+      "outcome": "hit"
+     }
     },
     {
      "id": "h1:points",
@@ -27806,14 +28163,30 @@
      "period": "h1",
      "pred_away": 58,
      "pred_home": 58,
-     "pred_total": 115.2
+     "pred_total": 115.2,
+     "result": {
+      "actual_away": 53,
+      "actual_home": 55,
+      "actual_total": 108,
+      "margin_error": 2,
+      "outcome": "scored",
+      "total_error": -7.200000000000003
+     }
     },
     {
      "id": "h2:winner",
      "kind": "winner",
      "period": "h2",
      "pick": "away",
-     "prob": 0.515
+     "prob": 0.515,
+     "result": {
+      "actual_away": 54,
+      "actual_home": 60,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them."
+      ]
+     }
     },
     {
      "id": "h2:points",
@@ -27821,14 +28194,27 @@
      "period": "h2",
      "pred_away": 56,
      "pred_home": 56,
-     "pred_total": 111.5
+     "pred_total": 111.5,
+     "result": {
+      "actual_away": 54,
+      "actual_home": 60,
+      "actual_total": 114,
+      "margin_error": 6,
+      "outcome": "scored",
+      "total_error": 2.5
+     }
     },
     {
      "id": "q1:winner",
      "kind": "winner",
      "period": "q1",
      "pick": "away",
-     "prob": 0.513
+     "prob": 0.513,
+     "result": {
+      "actual_away": 29,
+      "actual_home": 25,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q1:points",
@@ -27836,14 +28222,27 @@
      "period": "q1",
      "pred_away": 29,
      "pred_home": 28,
-     "pred_total": 57.0
+     "pred_total": 57.0,
+     "result": {
+      "actual_away": 29,
+      "actual_home": 25,
+      "actual_total": 54,
+      "margin_error": -3,
+      "outcome": "scored",
+      "total_error": -3.0
+     }
     },
     {
      "id": "q2:winner",
      "kind": "winner",
      "period": "q2",
      "pick": "home",
-     "prob": 0.545
+     "prob": 0.545,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 30,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q2:points",
@@ -27851,14 +28250,27 @@
      "period": "q2",
      "pred_away": 29,
      "pred_home": 29,
-     "pred_total": 58.2
+     "pred_total": 58.2,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 30,
+      "actual_total": 54,
+      "margin_error": 6,
+      "outcome": "scored",
+      "total_error": -4.200000000000003
+     }
     },
     {
      "id": "q3:winner",
      "kind": "winner",
      "period": "q3",
      "pick": "away",
-     "prob": 0.56
+     "prob": 0.56,
+     "result": {
+      "actual_away": 36,
+      "actual_home": 35,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q3:points",
@@ -27866,14 +28278,27 @@
      "period": "q3",
      "pred_away": 28,
      "pred_home": 27,
-     "pred_total": 55.2
+     "pred_total": 55.2,
+     "result": {
+      "actual_away": 36,
+      "actual_home": 35,
+      "actual_total": 71,
+      "margin_error": 0,
+      "outcome": "scored",
+      "total_error": 15.799999999999997
+     }
     },
     {
      "id": "q4:winner",
      "kind": "winner",
      "period": "q4",
      "pick": "home",
-     "prob": 0.578
+     "prob": 0.578,
+     "result": {
+      "actual_away": 18,
+      "actual_home": 25,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q4:points",
@@ -27881,7 +28306,15 @@
      "period": "q4",
      "pred_away": 28,
      "pred_home": 29,
-     "pred_total": 56.2
+     "pred_total": 56.2,
+     "result": {
+      "actual_away": 18,
+      "actual_home": 25,
+      "actual_total": 43,
+      "margin_error": 6,
+      "outcome": "scored",
+      "total_error": -13.200000000000003
+     }
     }
    ],
    "game_date": "2026-12-13",
@@ -27904,9 +28337,13 @@
     }
    },
    "matchup": "Houston Rockets @ Chicago Bulls",
-   "result": null,
+   "result": {
+    "away_score": 107,
+    "home_score": 115,
+    "overtime": false
+   },
    "run_date": "2026-12-13",
-   "status": "pending"
+   "status": "graded"
   },
   "21718262": {
    "away": "LA Clippers",
@@ -27917,7 +28354,12 @@
      "market_prob": null,
      "period": "full",
      "pick": "home",
-     "prob": 0.817
+     "prob": 0.817,
+     "result": {
+      "actual_away": 106,
+      "actual_home": 111,
+      "outcome": "hit"
+     }
     },
     {
      "id": "full:points",
@@ -27926,14 +28368,33 @@
      "period": "full",
      "pred_away": 104,
      "pred_home": 115,
-     "pred_total": 219.6
+     "pred_total": 219.6,
+     "result": {
+      "actual_away": 106,
+      "actual_home": 111,
+      "actual_total": 217,
+      "margin_error": -6,
+      "outcome": "scored",
+      "total_error": -2.5999999999999943
+     }
     },
     {
      "id": "h1:winner",
      "kind": "winner",
      "period": "h1",
      "pick": "home",
-     "prob": 0.59
+     "prob": 0.59,
+     "result": {
+      "actual_away": 62,
+      "actual_home": 44,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Lost by a lot: the form gap we relied on did not show up.",
+       "San Antonio Spurs scored far fewer than expected (44 vs about 54): their offence or the opponent's defence was better than our numbers said.",
+       "LA Clippers scored far more than expected (62 vs about 52): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "h1:points",
@@ -27941,14 +28402,27 @@
      "period": "h1",
      "pred_away": 52,
      "pred_home": 54,
-     "pred_total": 106.8
+     "pred_total": 106.8,
+     "result": {
+      "actual_away": 62,
+      "actual_home": 44,
+      "actual_total": 106,
+      "margin_error": -20,
+      "outcome": "scored",
+      "total_error": -0.7999999999999972
+     }
     },
     {
      "id": "h2:winner",
      "kind": "winner",
      "period": "h2",
      "pick": "home",
-     "prob": 0.765
+     "prob": 0.765,
+     "result": {
+      "actual_away": 35,
+      "actual_home": 53,
+      "outcome": "hit"
+     }
     },
     {
      "id": "h2:points",
@@ -27956,14 +28430,33 @@
      "period": "h2",
      "pred_away": 53,
      "pred_home": 59,
-     "pred_total": 112.7
+     "pred_total": 112.7,
+     "result": {
+      "actual_away": 35,
+      "actual_home": 53,
+      "actual_total": 88,
+      "margin_error": 12,
+      "outcome": "scored",
+      "total_error": -24.700000000000003
+     }
     },
     {
      "id": "q1:winner",
      "kind": "winner",
      "period": "q1",
      "pick": "home",
-     "prob": 0.502
+     "prob": 0.502,
+     "result": {
+      "actual_away": 36,
+      "actual_home": 15,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Lost by a lot: the form gap we relied on did not show up.",
+       "San Antonio Spurs scored far fewer than expected (15 vs about 27): their offence or the opponent's defence was better than our numbers said.",
+       "LA Clippers scored far more than expected (36 vs about 27): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "q1:points",
@@ -27971,14 +28464,27 @@
      "period": "q1",
      "pred_away": 27,
      "pred_home": 27,
-     "pred_total": 53.8
+     "pred_total": 53.8,
+     "result": {
+      "actual_away": 36,
+      "actual_home": 15,
+      "actual_total": 51,
+      "margin_error": -21,
+      "outcome": "scored",
+      "total_error": -2.799999999999997
+     }
     },
     {
      "id": "q2:winner",
      "kind": "winner",
      "period": "q2",
      "pick": "home",
-     "prob": 0.608
+     "prob": 0.608,
+     "result": {
+      "actual_away": 26,
+      "actual_home": 29,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q2:points",
@@ -27986,14 +28492,27 @@
      "period": "q2",
      "pred_away": 26,
      "pred_home": 27,
-     "pred_total": 53.0
+     "pred_total": 53.0,
+     "result": {
+      "actual_away": 26,
+      "actual_home": 29,
+      "actual_total": 55,
+      "margin_error": 2,
+      "outcome": "scored",
+      "total_error": 2.0
+     }
     },
     {
      "id": "q3:winner",
      "kind": "winner",
      "period": "q3",
      "pick": "home",
-     "prob": 0.643
+     "prob": 0.643,
+     "result": {
+      "actual_away": 15,
+      "actual_home": 26,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q3:points",
@@ -28001,14 +28520,27 @@
      "period": "q3",
      "pred_away": 27,
      "pred_home": 30,
-     "pred_total": 57.1
+     "pred_total": 57.1,
+     "result": {
+      "actual_away": 15,
+      "actual_home": 26,
+      "actual_total": 41,
+      "margin_error": 8,
+      "outcome": "scored",
+      "total_error": -16.1
+     }
     },
     {
      "id": "q4:winner",
      "kind": "winner",
      "period": "q4",
      "pick": "home",
-     "prob": 0.637
+     "prob": 0.637,
+     "result": {
+      "actual_away": 20,
+      "actual_home": 27,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q4:points",
@@ -28016,7 +28548,15 @@
      "period": "q4",
      "pred_away": 27,
      "pred_home": 29,
-     "pred_total": 55.7
+     "pred_total": 55.7,
+     "result": {
+      "actual_away": 20,
+      "actual_home": 27,
+      "actual_total": 47,
+      "margin_error": 5,
+      "outcome": "scored",
+      "total_error": -8.700000000000003
+     }
     }
    ],
    "game_date": "2026-12-13",
@@ -28039,9 +28579,13 @@
     }
    },
    "matchup": "LA Clippers @ San Antonio Spurs",
-   "result": null,
+   "result": {
+    "away_score": 106,
+    "home_score": 111,
+    "overtime": true
+   },
    "run_date": "2026-12-13",
-   "status": "pending"
+   "status": "graded"
   },
   "21718263": {
    "away": "New Orleans Pelicans",
@@ -28052,7 +28596,12 @@
      "market_prob": null,
      "period": "full",
      "pick": "away",
-     "prob": 0.529
+     "prob": 0.529,
+     "result": {
+      "actual_away": 122,
+      "actual_home": 110,
+      "outcome": "hit"
+     }
     },
     {
      "id": "full:points",
@@ -28061,14 +28610,27 @@
      "period": "full",
      "pred_away": 113,
      "pred_home": 112,
-     "pred_total": 224.4
+     "pred_total": 224.4,
+     "result": {
+      "actual_away": 122,
+      "actual_home": 110,
+      "actual_total": 232,
+      "margin_error": -11,
+      "outcome": "scored",
+      "total_error": 7.599999999999994
+     }
     },
     {
      "id": "h1:winner",
      "kind": "winner",
      "period": "h1",
      "pick": "away",
-     "prob": 0.634
+     "prob": 0.634,
+     "result": {
+      "actual_away": 68,
+      "actual_home": 54,
+      "outcome": "hit"
+     }
     },
     {
      "id": "h1:points",
@@ -28076,14 +28638,27 @@
      "period": "h1",
      "pred_away": 56,
      "pred_home": 53,
-     "pred_total": 109.9
+     "pred_total": 109.9,
+     "result": {
+      "actual_away": 68,
+      "actual_home": 54,
+      "actual_total": 122,
+      "margin_error": -11,
+      "outcome": "scored",
+      "total_error": 12.099999999999994
+     }
     },
     {
      "id": "h2:winner",
      "kind": "winner",
      "period": "h2",
      "pick": "home",
-     "prob": 0.63
+     "prob": 0.63,
+     "result": {
+      "actual_away": 54,
+      "actual_home": 56,
+      "outcome": "hit"
+     }
     },
     {
      "id": "h2:points",
@@ -28091,14 +28666,27 @@
      "period": "h2",
      "pred_away": 55,
      "pred_home": 58,
-     "pred_total": 112.2
+     "pred_total": 112.2,
+     "result": {
+      "actual_away": 54,
+      "actual_home": 56,
+      "actual_total": 110,
+      "margin_error": -1,
+      "outcome": "scored",
+      "total_error": -2.200000000000003
+     }
     },
     {
      "id": "q1:winner",
      "kind": "winner",
      "period": "q1",
      "pick": "away",
-     "prob": 0.556
+     "prob": 0.556,
+     "result": {
+      "actual_away": 27,
+      "actual_home": 27,
+      "outcome": "push"
+     }
     },
     {
      "id": "q1:points",
@@ -28106,14 +28694,27 @@
      "period": "q1",
      "pred_away": 28,
      "pred_home": 27,
-     "pred_total": 55.8
+     "pred_total": 55.8,
+     "result": {
+      "actual_away": 27,
+      "actual_home": 27,
+      "actual_total": 54,
+      "margin_error": 1,
+      "outcome": "scored",
+      "total_error": -1.7999999999999972
+     }
     },
     {
      "id": "q2:winner",
      "kind": "winner",
      "period": "q2",
      "pick": "away",
-     "prob": 0.533
+     "prob": 0.533,
+     "result": {
+      "actual_away": 41,
+      "actual_home": 27,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q2:points",
@@ -28121,14 +28722,27 @@
      "period": "q2",
      "pred_away": 27,
      "pred_home": 27,
-     "pred_total": 54.1
+     "pred_total": 54.1,
+     "result": {
+      "actual_away": 41,
+      "actual_home": 27,
+      "actual_total": 68,
+      "margin_error": -14,
+      "outcome": "scored",
+      "total_error": 13.899999999999999
+     }
     },
     {
      "id": "q3:winner",
      "kind": "winner",
      "period": "q3",
      "pick": "home",
-     "prob": 0.551
+     "prob": 0.551,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 24,
+      "outcome": "push"
+     }
     },
     {
      "id": "q3:points",
@@ -28136,14 +28750,27 @@
      "period": "q3",
      "pred_away": 27,
      "pred_home": 28,
-     "pred_total": 55.7
+     "pred_total": 55.7,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 24,
+      "actual_total": 48,
+      "margin_error": -1,
+      "outcome": "scored",
+      "total_error": -7.700000000000003
+     }
     },
     {
      "id": "q4:winner",
      "kind": "winner",
      "period": "q4",
      "pick": "home",
-     "prob": 0.595
+     "prob": 0.595,
+     "result": {
+      "actual_away": 30,
+      "actual_home": 32,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q4:points",
@@ -28151,7 +28778,15 @@
      "period": "q4",
      "pred_away": 28,
      "pred_home": 29,
-     "pred_total": 56.6
+     "pred_total": 56.6,
+     "result": {
+      "actual_away": 30,
+      "actual_home": 32,
+      "actual_total": 62,
+      "margin_error": 1,
+      "outcome": "scored",
+      "total_error": 5.399999999999999
+     }
     }
    ],
    "game_date": "2026-12-13",
@@ -28174,8 +28809,1533 @@
     }
    },
    "matchup": "New Orleans Pelicans @ Sacramento Kings",
-   "result": null,
+   "result": {
+    "away_score": 122,
+    "home_score": 110,
+    "overtime": false
+   },
    "run_date": "2026-12-13",
+   "status": "graded"
+  },
+  "21718264": {
+   "away": "Toronto Raptors",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": 0.541,
+     "period": "full",
+     "pick": "away",
+     "prob": 0.512
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": 210.5,
+     "period": "full",
+     "pred_away": 107,
+     "pred_home": 106,
+     "pred_total": 213.3
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.509
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 55,
+     "pred_home": 55,
+     "pred_total": 109.2
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.552
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 54,
+     "pred_home": 56,
+     "pred_total": 110.0
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.543
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 27,
+     "pred_home": 28,
+     "pred_total": 54.8
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.508
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 27,
+     "pred_home": 27,
+     "pred_total": 54.5
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "home",
+     "prob": 0.587
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 27,
+     "pred_home": 29,
+     "pred_total": 56.1
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.502
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 27,
+     "pred_home": 27,
+     "pred_total": 54.0
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718264,
+   "home": "Charlotte Hornets",
+   "inputs": {
+    "away": {
+     "avg_point_diff": 2.6,
+     "avg_points_allowed": 111.1,
+     "avg_points_scored": 113.7,
+     "days_since_last_game": 1,
+     "win_pct": 0.5
+    },
+    "home": {
+     "avg_point_diff": -3.3,
+     "avg_points_allowed": 110.0,
+     "avg_points_scored": 106.7,
+     "days_since_last_game": 2,
+     "win_pct": 0.2
+    }
+   },
+   "matchup": "Toronto Raptors @ Charlotte Hornets",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718265": {
+   "away": "Brooklyn Nets",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": null,
+     "period": "full",
+     "pick": "home",
+     "prob": 0.666
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": null,
+     "period": "full",
+     "pred_away": 104,
+     "pred_home": 110,
+     "pred_total": 213.9
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.531
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 53,
+     "pred_home": 54,
+     "pred_total": 107.0
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.673
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 51,
+     "pred_home": 55,
+     "pred_total": 105.8
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "away",
+     "prob": 0.503
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 27,
+     "pred_home": 27,
+     "pred_total": 54.0
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.561
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 26,
+     "pred_home": 27,
+     "pred_total": 53.0
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "home",
+     "prob": 0.671
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 27,
+     "pred_home": 29,
+     "pred_total": 55.7
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.513
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 25,
+     "pred_home": 25,
+     "pred_total": 50.1
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718265,
+   "home": "Detroit Pistons",
+   "inputs": {
+    "away": {
+     "avg_point_diff": -2.1,
+     "avg_points_allowed": 113.4,
+     "avg_points_scored": 111.3,
+     "days_since_last_game": 1,
+     "win_pct": 0.5
+    },
+    "home": {
+     "avg_point_diff": 2.3,
+     "avg_points_allowed": 102.4,
+     "avg_points_scored": 104.7,
+     "days_since_last_game": 1,
+     "win_pct": 0.5
+    }
+   },
+   "matchup": "Brooklyn Nets @ Detroit Pistons",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718266": {
+   "away": "Philadelphia 76ers",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": 0.45,
+     "period": "full",
+     "pick": "home",
+     "prob": 0.574
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": 210.5,
+     "period": "full",
+     "pred_away": 105,
+     "pred_home": 107,
+     "pred_total": 212.0
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.612
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 55,
+     "pred_home": 57,
+     "pred_total": 111.8
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.63
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 51,
+     "pred_home": 53,
+     "pred_total": 103.9
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.61
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 27,
+     "pred_home": 29,
+     "pred_total": 55.9
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.52
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 28,
+     "pred_home": 28,
+     "pred_total": 55.9
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "home",
+     "prob": 0.528
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 27,
+     "pred_home": 28,
+     "pred_total": 55.4
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.618
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 23,
+     "pred_home": 25,
+     "pred_total": 48.5
+    },
+    {
+     "edge": 0.121,
+     "id": "tip:full:handicap:home:2.5",
+     "kind": "tip",
+     "line": 2.5,
+     "odds": 1.8772,
+     "period": "full",
+     "prob": 0.653,
+     "sent": true,
+     "side": "home",
+     "tip_type": "handicap"
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718266,
+   "home": "Orlando Magic",
+   "inputs": {
+    "away": {
+     "avg_point_diff": -4.3,
+     "avg_points_allowed": 111.4,
+     "avg_points_scored": 107.1,
+     "days_since_last_game": 2,
+     "win_pct": 0.5
+    },
+    "home": {
+     "avg_point_diff": 2.5,
+     "avg_points_allowed": 105.1,
+     "avg_points_scored": 107.6,
+     "days_since_last_game": 2,
+     "win_pct": 0.6
+    }
+   },
+   "matchup": "Philadelphia 76ers @ Orlando Magic",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718267": {
+   "away": "Washington Wizards",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": 0.833,
+     "period": "full",
+     "pick": "home",
+     "prob": 0.768
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": 212.5,
+     "period": "full",
+     "pred_away": 102,
+     "pred_home": 110,
+     "pred_total": 211.9
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.736
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 51,
+     "pred_home": 56,
+     "pred_total": 106.7
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.507
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 52,
+     "pred_home": 52,
+     "pred_total": 103.8
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.566
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 26,
+     "pred_home": 27,
+     "pred_total": 52.5
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.669
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 26,
+     "pred_home": 28,
+     "pred_total": 54.1
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "home",
+     "prob": 0.517
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 28,
+     "pred_home": 28,
+     "pred_total": 55.3
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.508
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 24,
+     "pred_home": 24,
+     "pred_total": 48.5
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718267,
+   "home": "Boston Celtics",
+   "inputs": {
+    "away": {
+     "avg_point_diff": -3.0,
+     "avg_points_allowed": 108.9,
+     "avg_points_scored": 105.9,
+     "days_since_last_game": 2,
+     "win_pct": 0.5
+    },
+    "home": {
+     "avg_point_diff": 7.0,
+     "avg_points_allowed": 100.6,
+     "avg_points_scored": 107.6,
+     "days_since_last_game": 1,
+     "win_pct": 0.7
+    }
+   },
+   "matchup": "Washington Wizards @ Boston Celtics",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718268": {
+   "away": "Miami Heat",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": 0.749,
+     "period": "full",
+     "pick": "away",
+     "prob": 0.652
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": 235.5,
+     "period": "full",
+     "pred_away": 119,
+     "pred_home": 114,
+     "pred_total": 232.7
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "away",
+     "prob": 0.586
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 58,
+     "pred_home": 56,
+     "pred_total": 114.7
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.541
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 55,
+     "pred_home": 55,
+     "pred_total": 109.9
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "away",
+     "prob": 0.657
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 29,
+     "pred_home": 27,
+     "pred_total": 55.8
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.602
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 29,
+     "pred_home": 30,
+     "pred_total": 58.9
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "away",
+     "prob": 0.584
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 28,
+     "pred_home": 27,
+     "pred_total": 54.9
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.637
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 26,
+     "pred_home": 29,
+     "pred_total": 55.1
+    },
+    {
+     "edge": 0.085,
+     "id": "tip:full:handicap:home:8.5",
+     "kind": "tip",
+     "line": 8.5,
+     "odds": 1.8547,
+     "period": "full",
+     "prob": 0.624,
+     "sent": true,
+     "side": "home",
+     "tip_type": "handicap"
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718268,
+   "home": "Chicago Bulls",
+   "inputs": {
+    "away": {
+     "avg_point_diff": 5.5,
+     "avg_points_allowed": 112.4,
+     "avg_points_scored": 117.9,
+     "days_since_last_game": 2,
+     "win_pct": 0.8
+    },
+    "home": {
+     "avg_point_diff": -1.3,
+     "avg_points_allowed": 112.8,
+     "avg_points_scored": 111.5,
+     "days_since_last_game": 1,
+     "win_pct": 0.6
+    }
+   },
+   "matchup": "Miami Heat @ Chicago Bulls",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718269": {
+   "away": "Milwaukee Bucks",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": 0.744,
+     "period": "full",
+     "pick": "home",
+     "prob": 0.721
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": 231.5,
+     "period": "full",
+     "pred_away": 112,
+     "pred_home": 119,
+     "pred_total": 230.4
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.619
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 54,
+     "pred_home": 57,
+     "pred_total": 110.8
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.644
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 57,
+     "pred_home": 60,
+     "pred_total": 117.1
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.522
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 29,
+     "pred_home": 29,
+     "pred_total": 57.5
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.615
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 26,
+     "pred_home": 28,
+     "pred_total": 53.2
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "away",
+     "prob": 0.505
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 30,
+     "pred_home": 30,
+     "pred_total": 59.9
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.662
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 27,
+     "pred_home": 30,
+     "pred_total": 57.1
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718269,
+   "home": "Dallas Mavericks",
+   "inputs": {
+    "away": {
+     "avg_point_diff": -6.5,
+     "avg_points_allowed": 120.1,
+     "avg_points_scored": 113.6,
+     "days_since_last_game": 2,
+     "win_pct": 0.4
+    },
+    "home": {
+     "avg_point_diff": 1.5,
+     "avg_points_allowed": 110.2,
+     "avg_points_scored": 111.7,
+     "days_since_last_game": 4,
+     "win_pct": 0.6
+    }
+   },
+   "matchup": "Milwaukee Bucks @ Dallas Mavericks",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718270": {
+   "away": "Golden State Warriors",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": 0.498,
+     "period": "full",
+     "pick": "home",
+     "prob": 0.573
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": 223.5,
+     "period": "full",
+     "pred_away": 109,
+     "pred_home": 111,
+     "pred_total": 220.7
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.633
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 51,
+     "pred_home": 54,
+     "pred_total": 105.9
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.566
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 53,
+     "pred_home": 55,
+     "pred_total": 108.4
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.538
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 26,
+     "pred_home": 27,
+     "pred_total": 52.5
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.612
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 26,
+     "pred_home": 28,
+     "pred_total": 53.4
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "home",
+     "prob": 0.532
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 27,
+     "pred_home": 28,
+     "pred_total": 54.6
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.558
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 26,
+     "pred_home": 27,
+     "pred_total": 53.8
+    },
+    {
+     "edge": 0.098,
+     "id": "tip:full:handicap:home:1.5",
+     "kind": "tip",
+     "line": 1.5,
+     "odds": 1.9091,
+     "period": "full",
+     "prob": 0.622,
+     "sent": true,
+     "side": "home",
+     "tip_type": "handicap"
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718270,
+   "home": "Memphis Grizzlies",
+   "inputs": {
+    "away": {
+     "avg_point_diff": -1.8,
+     "avg_points_allowed": 111.4,
+     "avg_points_scored": 109.6,
+     "days_since_last_game": 2,
+     "win_pct": 0.6
+    },
+    "home": {
+     "avg_point_diff": 2.7,
+     "avg_points_allowed": 102.4,
+     "avg_points_scored": 105.1,
+     "days_since_last_game": 2,
+     "win_pct": 0.5
+    }
+   },
+   "matchup": "Golden State Warriors @ Memphis Grizzlies",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718271": {
+   "away": "New York Knicks",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": null,
+     "period": "full",
+     "pick": "home",
+     "prob": 0.75
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": null,
+     "period": "full",
+     "pred_away": 107,
+     "pred_home": 115,
+     "pred_total": 222.8
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.711
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 54,
+     "pred_home": 58,
+     "pred_total": 112.2
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.556
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 55,
+     "pred_home": 56,
+     "pred_total": 110.7
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.66
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 28,
+     "pred_home": 30,
+     "pred_total": 58.0
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.55
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 27,
+     "pred_home": 27,
+     "pred_total": 54.2
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "home",
+     "prob": 0.592
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 28,
+     "pred_home": 29,
+     "pred_total": 56.4
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "away",
+     "prob": 0.525
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 27,
+     "pred_home": 27,
+     "pred_total": 54.2
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718271,
+   "home": "Houston Rockets",
+   "inputs": {
+    "away": {
+     "avg_point_diff": -1.5,
+     "avg_points_allowed": 110.3,
+     "avg_points_scored": 108.8,
+     "days_since_last_game": 2,
+     "win_pct": 0.4
+    },
+    "home": {
+     "avg_point_diff": 9.5,
+     "avg_points_allowed": 109.5,
+     "avg_points_scored": 119.0,
+     "days_since_last_game": 1,
+     "win_pct": 0.8
+    }
+   },
+   "matchup": "New York Knicks @ Houston Rockets",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718272": {
+   "away": "Atlanta Hawks",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": 0.446,
+     "period": "full",
+     "pick": "away",
+     "prob": 0.516
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": 222.5,
+     "period": "full",
+     "pred_away": 111,
+     "pred_home": 111,
+     "pred_total": 221.6
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.527
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 56,
+     "pred_home": 57,
+     "pred_total": 112.8
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "away",
+     "prob": 0.584
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 54,
+     "pred_home": 52,
+     "pred_total": 105.5
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.538
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 28,
+     "pred_home": 29,
+     "pred_total": 57.1
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.517
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 28,
+     "pred_home": 28,
+     "pred_total": 55.6
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "away",
+     "prob": 0.505
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 28,
+     "pred_home": 28,
+     "pred_total": 55.3
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "away",
+     "prob": 0.538
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 25,
+     "pred_home": 25,
+     "pred_total": 50.2
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718272,
+   "home": "Phoenix Suns",
+   "inputs": {
+    "away": {
+     "avg_point_diff": 4.3,
+     "avg_points_allowed": 105.5,
+     "avg_points_scored": 109.8,
+     "days_since_last_game": 2,
+     "win_pct": 0.7
+    },
+    "home": {
+     "avg_point_diff": -4.6,
+     "avg_points_allowed": 114.1,
+     "avg_points_scored": 109.5,
+     "days_since_last_game": 2,
+     "win_pct": 0.3
+    }
+   },
+   "matchup": "Atlanta Hawks @ Phoenix Suns",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718273": {
+   "away": "Minnesota Timberwolves",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": null,
+     "period": "full",
+     "pick": "away",
+     "prob": 0.615
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": null,
+     "period": "full",
+     "pred_away": 115,
+     "pred_home": 112,
+     "pred_total": 226.7
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "away",
+     "prob": 0.572
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 57,
+     "pred_home": 55,
+     "pred_total": 112.1
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.502
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 57,
+     "pred_home": 57,
+     "pred_total": 114.6
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "away",
+     "prob": 0.523
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 28,
+     "pred_home": 28,
+     "pred_total": 55.5
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "away",
+     "prob": 0.51
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 28,
+     "pred_home": 28,
+     "pred_total": 56.7
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "away",
+     "prob": 0.589
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 29,
+     "pred_home": 28,
+     "pred_total": 57.5
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.621
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 28,
+     "pred_home": 29,
+     "pred_total": 57.0
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718273,
+   "home": "Utah Jazz",
+   "inputs": {
+    "away": {
+     "avg_point_diff": 7.6,
+     "avg_points_allowed": 108.7,
+     "avg_points_scored": 116.3,
+     "days_since_last_game": 2,
+     "win_pct": 0.8
+    },
+    "home": {
+     "avg_point_diff": -2.4,
+     "avg_points_allowed": 115.4,
+     "avg_points_scored": 113.0,
+     "days_since_last_game": 2,
+     "win_pct": 0.4
+    }
+   },
+   "matchup": "Minnesota Timberwolves @ Utah Jazz",
+   "result": null,
+   "run_date": "2026-12-14",
+   "status": "pending"
+  },
+  "21718274": {
+   "away": "New Orleans Pelicans",
+   "calls": [
+    {
+     "id": "full:winner",
+     "kind": "winner",
+     "market_prob": null,
+     "period": "full",
+     "pick": "home",
+     "prob": 0.697
+    },
+    {
+     "id": "full:points",
+     "kind": "points",
+     "market_line": null,
+     "period": "full",
+     "pred_away": 108,
+     "pred_home": 115,
+     "pred_total": 223.1
+    },
+    {
+     "id": "h1:winner",
+     "kind": "winner",
+     "period": "h1",
+     "pick": "home",
+     "prob": 0.584
+    },
+    {
+     "id": "h1:points",
+     "kind": "points",
+     "period": "h1",
+     "pred_away": 55,
+     "pred_home": 56,
+     "pred_total": 110.9
+    },
+    {
+     "id": "h2:winner",
+     "kind": "winner",
+     "period": "h2",
+     "pick": "home",
+     "prob": 0.638
+    },
+    {
+     "id": "h2:points",
+     "kind": "points",
+     "period": "h2",
+     "pred_away": 53,
+     "pred_home": 56,
+     "pred_total": 109.5
+    },
+    {
+     "id": "q1:winner",
+     "kind": "winner",
+     "period": "q1",
+     "pick": "home",
+     "prob": 0.589
+    },
+    {
+     "id": "q1:points",
+     "kind": "points",
+     "period": "q1",
+     "pred_away": 28,
+     "pred_home": 29,
+     "pred_total": 57.5
+    },
+    {
+     "id": "q2:winner",
+     "kind": "winner",
+     "period": "q2",
+     "pick": "home",
+     "prob": 0.528
+    },
+    {
+     "id": "q2:points",
+     "kind": "points",
+     "period": "q2",
+     "pred_away": 26,
+     "pred_home": 27,
+     "pred_total": 53.4
+    },
+    {
+     "id": "q3:winner",
+     "kind": "winner",
+     "period": "q3",
+     "pick": "home",
+     "prob": 0.523
+    },
+    {
+     "id": "q3:points",
+     "kind": "points",
+     "period": "q3",
+     "pred_away": 26,
+     "pred_home": 27,
+     "pred_total": 53.2
+    },
+    {
+     "id": "q4:winner",
+     "kind": "winner",
+     "period": "q4",
+     "pick": "home",
+     "prob": 0.642
+    },
+    {
+     "id": "q4:points",
+     "kind": "points",
+     "period": "q4",
+     "pred_away": 27,
+     "pred_home": 29,
+     "pred_total": 56.2
+    }
+   ],
+   "game_date": "2026-12-14",
+   "game_id": 21718274,
+   "home": "Los Angeles Lakers",
+   "inputs": {
+    "away": {
+     "avg_point_diff": -2.7,
+     "avg_points_allowed": 116.4,
+     "avg_points_scored": 113.7,
+     "days_since_last_game": 1,
+     "win_pct": 0.3
+    },
+    "home": {
+     "avg_point_diff": 1.8,
+     "avg_points_allowed": 108.1,
+     "avg_points_scored": 109.9,
+     "days_since_last_game": 4,
+     "win_pct": 0.6
+    }
+   },
+   "matchup": "New Orleans Pelicans @ Los Angeles Lakers",
+   "result": null,
+   "run_date": "2026-12-14",
    "status": "pending"
   },
   "24974479": {
