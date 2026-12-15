@@ -21479,6 +21479,66 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "f6ca8200c4f83b15b3e15d020f574bea",
+      "date": "2026-12-14",
+      "player_a": "Emma Lene",
+      "player_b": "Maria Timofeeva",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "2b274e6d56d435c6fe85409de6da9540",
+      "date": "2026-12-14",
+      "player_a": "Jenny Lim",
+      "player_b": "Lucrezia Stefanini",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "a7a648df326e00265b74bf853ac8d7cb",
+      "date": "2026-12-14",
+      "player_a": "Joanna Garland",
+      "player_b": "Lucie Nguyen Tan",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "a3bf5976b5364060ab8ff4c954a90b17",
+      "date": "2026-12-14",
+      "player_a": "Lisa Pigato",
+      "player_b": "Aneta Laboutkova",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "f9f9c2618d323060f89ad8abbba14db5",
+      "date": "2026-12-14",
+      "player_a": "Berfu Cengiz",
+      "player_b": "Aneta Kucmova",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "61d218d8a2fe27036fc41047ecdc5e8b",
+      "date": "2026-12-14",
+      "player_a": "Mia Ristic",
+      "player_b": "Polina Iatcenko",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
