@@ -31775,7 +31775,13 @@
      "market_prob": null,
      "period": "full",
      "pick": "home",
-     "prob": 0.625
+     "prob": 0.625,
+     "result": {
+      "actual_away": 120,
+      "actual_home": 111,
+      "outcome": "miss",
+      "reasons": []
+     }
     },
     {
      "id": "full:points",
@@ -31784,14 +31790,31 @@
      "period": "full",
      "pred_away": 113,
      "pred_home": 117,
-     "pred_total": 230.7
+     "pred_total": 230.7,
+     "result": {
+      "actual_away": 120,
+      "actual_home": 111,
+      "actual_total": 231,
+      "margin_error": -13,
+      "outcome": "scored",
+      "total_error": 0.30000000000001137
+     }
     },
     {
      "id": "h1:winner",
      "kind": "winner",
      "period": "h1",
      "pick": "home",
-     "prob": 0.568
+     "prob": 0.568,
+     "result": {
+      "actual_away": 56,
+      "actual_home": 45,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Portland Trail Blazers scored far fewer than expected (45 vs about 58): their offence or the opponent's defence was better than our numbers said."
+      ]
+     }
     },
     {
      "id": "h1:points",
@@ -31799,14 +31822,27 @@
      "period": "h1",
      "pred_away": 56,
      "pred_home": 58,
-     "pred_total": 114.1
+     "pred_total": 114.1,
+     "result": {
+      "actual_away": 56,
+      "actual_home": 45,
+      "actual_total": 101,
+      "margin_error": -13,
+      "outcome": "scored",
+      "total_error": -13.099999999999994
+     }
     },
     {
      "id": "h2:winner",
      "kind": "winner",
      "period": "h2",
      "pick": "home",
-     "prob": 0.601
+     "prob": 0.601,
+     "result": {
+      "actual_away": 64,
+      "actual_home": 66,
+      "outcome": "hit"
+     }
     },
     {
      "id": "h2:points",
@@ -31814,14 +31850,27 @@
      "period": "h2",
      "pred_away": 55,
      "pred_home": 58,
-     "pred_total": 113.0
+     "pred_total": 113.0,
+     "result": {
+      "actual_away": 64,
+      "actual_home": 66,
+      "actual_total": 130,
+      "margin_error": -1,
+      "outcome": "scored",
+      "total_error": 17.0
+     }
     },
     {
      "id": "q1:winner",
      "kind": "winner",
      "period": "q1",
      "pick": "home",
-     "prob": 0.597
+     "prob": 0.597,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 26,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q1:points",
@@ -31829,14 +31878,27 @@
      "period": "q1",
      "pred_away": 28,
      "pred_home": 29,
-     "pred_total": 57.3
+     "pred_total": 57.3,
+     "result": {
+      "actual_away": 24,
+      "actual_home": 26,
+      "actual_total": 50,
+      "margin_error": 1,
+      "outcome": "scored",
+      "total_error": -7.299999999999997
+     }
     },
     {
      "id": "q2:winner",
      "kind": "winner",
      "period": "q2",
      "pick": "away",
-     "prob": 0.507
+     "prob": 0.507,
+     "result": {
+      "actual_away": 32,
+      "actual_home": 19,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q2:points",
@@ -31844,14 +31906,31 @@
      "period": "q2",
      "pred_away": 28,
      "pred_home": 28,
-     "pred_total": 56.8
+     "pred_total": 56.8,
+     "result": {
+      "actual_away": 32,
+      "actual_home": 19,
+      "actual_total": 51,
+      "margin_error": -13,
+      "outcome": "scored",
+      "total_error": -5.799999999999997
+     }
     },
     {
      "id": "q3:winner",
      "kind": "winner",
      "period": "q3",
      "pick": "home",
-     "prob": 0.5
+     "prob": 0.5,
+     "result": {
+      "actual_away": 34,
+      "actual_home": 28,
+      "outcome": "miss",
+      "reasons": [
+       "Short periods are very random; one hot or cold spell decides them.",
+       "Denver Nuggets scored far more than expected (34 vs about 29): their offence beat our read, or the opponent's defence was weaker."
+      ]
+     }
     },
     {
      "id": "q3:points",
@@ -31859,14 +31938,27 @@
      "period": "q3",
      "pred_away": 29,
      "pred_home": 29,
-     "pred_total": 58.5
+     "pred_total": 58.5,
+     "result": {
+      "actual_away": 34,
+      "actual_home": 28,
+      "actual_total": 62,
+      "margin_error": -6,
+      "outcome": "scored",
+      "total_error": 3.5
+     }
     },
     {
      "id": "q4:winner",
      "kind": "winner",
      "period": "q4",
      "pick": "home",
-     "prob": 0.619
+     "prob": 0.619,
+     "result": {
+      "actual_away": 30,
+      "actual_home": 38,
+      "outcome": "hit"
+     }
     },
     {
      "id": "q4:points",
@@ -31874,7 +31966,15 @@
      "period": "q4",
      "pred_away": 26,
      "pred_home": 28,
-     "pred_total": 54.5
+     "pred_total": 54.5,
+     "result": {
+      "actual_away": 30,
+      "actual_home": 38,
+      "actual_total": 68,
+      "margin_error": 6,
+      "outcome": "scored",
+      "total_error": 13.5
+     }
     }
    ],
    "game_date": "2026-12-15",
@@ -31897,9 +31997,13 @@
     }
    },
    "matchup": "Denver Nuggets @ Portland Trail Blazers",
-   "result": null,
+   "result": {
+    "away_score": 120,
+    "home_score": 111,
+    "overtime": false
+   },
    "run_date": "2026-12-15",
-   "status": "pending"
+   "status": "graded"
   },
   "21718277": {
    "away": "Washington Wizards",
@@ -31907,19 +32011,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.855,
+     "market_prob": 0.844,
      "period": "full",
      "pick": "home",
-     "prob": 0.838
+     "prob": 0.834
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 218.5,
+     "market_line": 217.5,
      "period": "full",
      "pred_away": 103,
-     "pred_home": 115,
-     "pred_total": 217.9
+     "pred_home": 114,
+     "pred_total": 217.2
     },
     {
      "id": "h1:winner",
@@ -32042,19 +32146,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.587,
+     "market_prob": 0.615,
      "period": "full",
      "pick": "home",
-     "prob": 0.614
+     "prob": 0.624
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 213.5,
+     "market_line": 210.5,
      "period": "full",
-     "pred_away": 105,
-     "pred_home": 109,
-     "pred_total": 214.1
+     "pred_away": 104,
+     "pred_home": 108,
+     "pred_total": 212.0
     },
     {
      "id": "h1:winner",
@@ -32177,19 +32281,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.643,
+     "market_prob": 0.669,
      "period": "full",
      "pick": "home",
-     "prob": 0.663
+     "prob": 0.673
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 216.5,
+     "market_line": 214.5,
      "period": "full",
-     "pred_away": 106,
-     "pred_home": 111,
-     "pred_total": 216.5
+     "pred_away": 105,
+     "pred_home": 110,
+     "pred_total": 215.1
     },
     {
      "id": "h1:winner",
@@ -32312,19 +32416,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.541,
+     "market_prob": 0.677,
      "period": "full",
      "pick": "home",
-     "prob": 0.584
+     "prob": 0.648
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 232.5,
+     "market_line": 226.5,
      "period": "full",
-     "pred_away": 114,
-     "pred_home": 117,
-     "pred_total": 231.1
+     "pred_away": 111,
+     "pred_home": 116,
+     "pred_total": 226.9
     },
     {
      "id": "h1:winner",
@@ -32447,19 +32551,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.597,
+     "market_prob": 0.587,
      "period": "full",
      "pick": "home",
-     "prob": 0.73
+     "prob": 0.72
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 217.5,
+     "market_line": 219.5,
      "period": "full",
-     "pred_away": 105,
+     "pred_away": 106,
      "pred_home": 113,
-     "pred_total": 218.3
+     "pred_total": 219.7
     },
     {
      "id": "h1:winner",
@@ -32556,9 +32660,9 @@
      "id": "tip:full:moneyline:home:None",
      "kind": "tip",
      "line": null,
-     "odds": 1.6757,
+     "odds": 1.7042,
      "period": "full",
-     "prob": 0.73,
+     "prob": 0.72,
      "sent": true,
      "side": "home",
      "tip_type": "moneyline"
@@ -32568,9 +32672,9 @@
      "id": "tip:full:handicap:home:-2.5",
      "kind": "tip",
      "line": -2.5,
-     "odds": 1.8696,
+     "odds": 1.9091,
      "period": "full",
-     "prob": 0.657,
+     "prob": 0.646,
      "sent": true,
      "side": "home",
      "tip_type": "handicap"
@@ -32606,19 +32710,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.606,
+     "market_prob": 0.65,
      "period": "full",
      "pick": "away",
-     "prob": 0.586
+     "prob": 0.606
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 225.5,
+     "market_line": 224.5,
      "period": "full",
      "pred_away": 114,
-     "pred_home": 111,
-     "pred_total": 224.7
+     "pred_home": 110,
+     "pred_total": 224.0
     },
     {
      "id": "h1:winner",
@@ -32741,19 +32845,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.49,
+     "market_prob": 0.634,
      "period": "full",
      "pick": "home",
-     "prob": 0.517
+     "prob": 0.584
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 219.5,
+     "market_line": 217.5,
      "period": "full",
-     "pred_away": 110,
-     "pred_home": 110,
-     "pred_total": 220.4
+     "pred_away": 108,
+     "pred_home": 111,
+     "pred_total": 219.0
     },
     {
      "id": "h1:winner",
@@ -32876,19 +32980,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.565,
+     "market_prob": 0.512,
      "period": "full",
      "pick": "home",
-     "prob": 0.569
+     "prob": 0.543
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 235.5,
+     "market_line": 236.5,
      "period": "full",
-     "pred_away": 116,
+     "pred_away": 117,
      "pred_home": 118,
-     "pred_total": 233.9
+     "pred_total": 234.6
     },
     {
      "id": "h1:winner",
@@ -33011,19 +33115,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.459,
+     "market_prob": 0.485,
      "period": "full",
      "pick": "home",
-     "prob": 0.504
+     "prob": 0.518
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 229.5,
+     "market_line": 226.5,
      "period": "full",
-     "pred_away": 113,
-     "pred_home": 114,
-     "pred_total": 227.0
+     "pred_away": 112,
+     "pred_home": 113,
+     "pred_total": 224.9
     },
     {
      "id": "h1:winner",
@@ -33146,19 +33250,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.702,
+     "market_prob": 0.708,
      "period": "full",
      "pick": "away",
-     "prob": 0.566
+     "prob": 0.569
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 223.5,
+     "market_line": 224.5,
      "period": "full",
      "pred_away": 113,
      "pred_home": 111,
-     "pred_total": 223.8
+     "pred_total": 224.5
     },
     {
      "id": "h1:winner",
@@ -33251,13 +33355,13 @@
      "pred_total": 56.3
     },
     {
-     "edge": 0.131,
+     "edge": 0.115,
      "id": "tip:full:handicap:home:6.5",
      "kind": "tip",
      "line": 6.5,
-     "odds": 1.9434,
+     "odds": 1.8929,
      "period": "full",
-     "prob": 0.646,
+     "prob": 0.643,
      "sent": true,
      "side": "home",
      "tip_type": "handicap"
@@ -33293,19 +33397,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.888,
+     "market_prob": 0.875,
      "period": "full",
      "pick": "home",
-     "prob": 0.81
+     "prob": 0.802
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 227.5,
+     "market_line": 224.5,
      "period": "full",
-     "pred_away": 108,
-     "pred_home": 119,
-     "pred_total": 226.5
+     "pred_away": 107,
+     "pred_home": 117,
+     "pred_total": 224.4
     },
     {
      "id": "h1:winner",
@@ -33398,13 +33502,13 @@
      "pred_total": 55.8
     },
     {
-     "edge": 0.106,
+     "edge": 0.107,
      "id": "tip:full:handicap:away:14.5",
      "kind": "tip",
      "line": 14.5,
-     "odds": 1.9091,
+     "odds": 1.8772,
      "period": "full",
-     "prob": 0.63,
+     "prob": 0.64,
      "sent": true,
      "side": "away",
      "tip_type": "handicap"
@@ -33443,16 +33547,16 @@
      "market_prob": 0.902,
      "period": "full",
      "pick": "home",
-     "prob": 0.857
+     "prob": 0.851
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 228.5,
+     "market_line": 229.5,
      "period": "full",
      "pred_away": 108,
      "pred_home": 121,
-     "pred_total": 228.7
+     "pred_total": 229.4
     },
     {
      "id": "h1:winner",
@@ -33575,19 +33679,19 @@
     {
      "id": "full:winner",
      "kind": "winner",
-     "market_prob": 0.576,
+     "market_prob": 0.59,
      "period": "full",
      "pick": "home",
-     "prob": 0.619
+     "prob": 0.625
     },
     {
      "id": "full:points",
      "kind": "points",
-     "market_line": 225.5,
+     "market_line": 223.5,
      "period": "full",
      "pred_away": 110,
-     "pred_home": 114,
-     "pred_total": 224.6
+     "pred_home": 113,
+     "pred_total": 223.2
     },
     {
      "id": "h1:winner",
@@ -33680,13 +33784,13 @@
      "pred_total": 55.3
     },
     {
-     "edge": 0.043,
+     "edge": 0.035,
      "id": "tip:full:moneyline:home:None",
      "kind": "tip",
      "line": null,
-     "odds": 1.7353,
+     "odds": 1.6944,
      "period": "full",
-     "prob": 0.619,
+     "prob": 0.625,
      "sent": true,
      "side": "home",
      "tip_type": "moneyline"

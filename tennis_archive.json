@@ -21589,6 +21589,66 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "159ab5648f32cf4a9d2f132c849590f1",
+      "date": "2026-12-15",
+      "player_a": "Tina Smith",
+      "player_b": "Vendula Valdmannova",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "f63c808ea299e71b63e8d2da88910530",
+      "date": "2026-12-15",
+      "player_a": "Zhang Shuai",
+      "player_b": "Julia Avdeeva",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "3c5f847ddd6c0c42b4e6b77275ed7943",
+      "date": "2026-12-15",
+      "player_a": "Sara Sorribes Tormo",
+      "player_b": "Elsa Jacquemot",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "0b8f72223612a9e4d7facba4d48a2696",
+      "date": "2026-12-15",
+      "player_a": "Amandine Monnot",
+      "player_b": "Jessika Ponchet",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "9f71df4a3a2ee788593c2eb497ec2429",
+      "date": "2026-12-15",
+      "player_a": "Lisa Pigato",
+      "player_b": "Liv Boulard",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "75171ec965a8dfe7ff43ff341d255dec",
+      "date": "2026-12-15",
+      "player_a": "Greet Minnen",
+      "player_b": "Maria Timofeeva",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
