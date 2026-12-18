@@ -21709,6 +21709,46 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "96d821f83826c21456ff1b41ac93c516",
+      "date": "2026-12-17",
+      "player_a": "Lisa Pigato",
+      "player_b": "Greet Minnen",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "0a102a5f71af8d9bf94353552628e8d7",
+      "date": "2026-12-17",
+      "player_a": "Joanna Garland",
+      "player_b": "Jessika Ponchet",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "275b6612035c7f266a5dbaea1709f56d",
+      "date": "2026-12-17",
+      "player_a": "Zhang Shuai",
+      "player_b": "Jenny Lim",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "d57a32d974d30e8bb1c10ea29057e293",
+      "date": "2026-12-17",
+      "player_a": "Ekaterina Alexandrova",
+      "player_b": "Alice Tubello",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
