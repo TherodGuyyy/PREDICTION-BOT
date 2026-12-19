@@ -21749,6 +21749,16 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "f02997ea4f288cb3b5fed2ef2bb004ff",
+      "date": "2026-12-18",
+      "player_a": "Ekaterina Alexandrova",
+      "player_b": "Zhang Shuai",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
