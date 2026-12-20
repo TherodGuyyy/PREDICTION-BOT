@@ -21759,6 +21759,26 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "bb4cfa66de7c0bffa8431eca82863a1e",
+      "date": "2026-12-19",
+      "player_a": "Joanna Garland",
+      "player_b": "Greet Minnen",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "27fc82b17cc74eac3c18e41c7df82648",
+      "date": "2026-12-19",
+      "player_a": "Ekaterina Alexandrova",
+      "player_b": "Joanna Garland",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
     }
   ],
   "milestone_alert_sent": true
