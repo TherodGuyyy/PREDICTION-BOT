@@ -1,0 +1,51 @@
+name: Player Stats Daily Alert
+
+# Runs every day at 15:00 UTC (10:00 New York) so the alert lands before the evening games.
+# You can also press "Run workflow" in the Actions tab to run it now.
+# It saves its memory (player history and the prediction scorecard) back into player-stats/data.
+on:
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-stats-daily
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: player-stats
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: player-stats/package-lock.json
+
+      - run: npm ci
+
+      - name: Run tests first
+        run: npm test
+
+      - name: Build today's alert
+        env:
+          PLAYER_BOT_TELEGRAM_TOKEN: ${{ secrets.PLAYER_BOT_TELEGRAM_TOKEN }}
+          PLAYER_BOT_TELEGRAM_CHAT_ID: ${{ secrets.PLAYER_BOT_TELEGRAM_CHAT_ID }}
+        run: npm run bot
+
+      - name: Save history and scorecard
+        if: always()
+        working-directory: .
+        run: |
+          git config user.name "player-stats-bot"
+          git config user.email "player-stats-bot@users.noreply.github.com"
+          git add player-stats/data/history.json player-stats/data/ledger.json
+          git diff --cached --quiet || (git commit -m "Player stats data update [skip ci]" && git pull --rebase && git push)

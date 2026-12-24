@@ -9,7 +9,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "jest",
-    "probe": "tsx src/probe.ts"
+    "probe": "tsx src/probe.ts",
+    "bot": "tsx src/run.ts"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
