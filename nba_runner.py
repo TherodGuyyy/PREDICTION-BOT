@@ -24,6 +24,7 @@ import requests
 
 import rundown_client as rc
 from nba_model import NBA_MAX_TIPS_PER_DAY, build_prediction, find_all_tips, format_digest
+from nba_injuries import InjuryDataError
 from nba_stats_fetcher import NbaDataError
 from structured_logging import get_logger
 
@@ -36,9 +37,11 @@ _ODDS_FAILURES = (rc.RundownAuthError, requests.RequestException)
 
 
 def _default_deps():
+    import nba_injuries as injuries
     import nba_odds_fetcher as odds
     import nba_stats_fetcher as stats
     return {
+        "get_injuries": injuries.get_injury_report,
         "get_games": stats.get_todays_games,
         "get_form": stats.team_form_summary,
         "get_markets": odds.get_game_markets,
@@ -69,6 +72,9 @@ def run_nba(today, deps=None):
         log.info("nba_no_games", extra={"ctx": {"date": today}})
         return [], []
 
+    team_names = {g["home_team"]["full_name"] for g in games} | {g["visitor_team"]["full_name"] for g in games}
+    injury_report = _safe_injuries(d["get_injuries"], team_names, today_date)
+
     tips, predictions = [], []
     for game in games:
         home, away = game["home_team"], game["visitor_team"]
@@ -90,8 +96,16 @@ def run_nba(today, deps=None):
 
             prediction = build_prediction(game, home_form, away_form, markets.get("full"),
                                           periods_available=list(markets))
+            injuries = (injury_report.game_view(home["full_name"], away["full_name"])
+                        if injury_report else {"checked": False, "home": [], "away": [], "stand_down": []})
+            prediction.setdefault("inputs", {})["injuries"] = injuries   # saved in the ledger for later study
             predictions.append(prediction)
             log.info("nba_prediction", extra={"ctx": prediction})
+
+            if injuries["stand_down"]:
+                log.info("nba_tips_skipped_key_injury", extra={"ctx": {
+                    "matchup": matchup, "reasons": injuries["stand_down"]}})
+                continue
 
             for tip in find_all_tips(game, home_form, away_form, markets):
                 tip["game_id"] = game["id"]  # lets the ledger tie the tip to its game
@@ -107,6 +121,15 @@ def run_nba(today, deps=None):
     log.info("nba_run_finished", extra={"ctx": {
         "games": len(games), "predictions": len(predictions), "tips": len(tips)}})
     return tips, predictions
+
+
+def _safe_injuries(fetch, team_names, today):
+    """Injuries are a safety check, not a requirement: if the feed fails we carry on without it (and say so)."""
+    try:
+        return fetch(team_names, today)
+    except InjuryDataError as exc:
+        log.warning("nba_injuries_unavailable", extra={"ctx": {"error": str(exc)}})
+        return None
 
 
 def _safe_markets(fetch, home_name, away_name, today):

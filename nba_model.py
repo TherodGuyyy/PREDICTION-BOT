@@ -498,6 +498,16 @@ def _period_lines(p):
     return out
 
 
+def _injury_lines(p):
+    """Plain-text injury note for the digest: only key absences are mentioned, with the stand-down reason."""
+    injuries = (p.get("inputs") or {}).get("injuries") or {}
+    key = [(side, i) for side in ("home", "away") for i in injuries.get(side, []) if i.get("key")]
+    if not key:
+        return ""
+    names = ", ".join(f"{i['name']} ({'out' if i['status'] == 'out' else 'day-to-day'})" for _, i in key)
+    return f"  Injury watch: {names}. No value tips on this game, our model cannot see who is playing.\n"
+
+
 def format_digest(predictions, date_str):
     """Returns a list of message strings (usually one) with plain text only."""
     header = (f"NBA model view for {date_str}\n"
@@ -511,6 +521,7 @@ def format_digest(predictions, date_str):
             block += f"  Total points: we predict {p['anchored_total']:.0f}, bookmaker line {p['market_main_line']}\n"
         else:
             block += f"  Total points: we predict {p['anchored_total']:.0f} (no bookmaker line found)\n"
+        block += _injury_lines(p)
         block += _period_lines(p)
         blocks.append(block)
 
