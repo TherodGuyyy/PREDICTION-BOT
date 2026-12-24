@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-24T02:06:41.282Z",
+  "results": [
+    {
+      "name": "nba_cdn_schedule",
+      "url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+      "outcome": "http_error",
+      "status": 403
+    },
+    {
+      "name": "nba_cdn_todays_scoreboard",
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+      "outcome": "http_error",
+      "status": 403
+    },
+    {
+      "name": "nba_cdn_boxscore",
+      "url": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_<gameId>.json",
+      "outcome": "skipped",
+      "detail": "no finished game found in the schedule"
+    },
+    {
+      "name": "espn_scoreboard",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+      "outcome": "ok",
+      "shape": {
+        "leagues": {
+          "array(1) of": {
+            "id": "string",
+            "uid": "string",
+            "name": "string",
+            "abbreviation": "string",
+            "slug": "string",
+            "season": "object",
+            "logos": "array(2)",
+            "calendarType": "string",
+            "calendarIsWhitelist": "boolean",
+            "calendarStartDate": "string",
+            "calendarEndDate": "string",
+            "calendar": "array(177)"
+          }
+        },
+        "season": {
+          "type": "number",
+          "year": "number"
+        },
+        "day": {
+          "date": "string"
+        },
+        "events": {
+          "array(15) of": {
+            "id": "string",
+            "uid": "string",
+            "date": "string",
+            "name": "string",
+            "shortName": "string",
+            "season": "object",
+            "competitions": "array(1)",
+            "links": "array(4)",
+            "status": "object"
+          }
+        },
+        "provider": {
+          "id": "string",
+          "name": "string",
+          "priority": "number",
+          "logos": {
+            "array(2) of": "object"
+          },
+          "displayName": "string"
+        }
+      }
+    },
+    {
+      "name": "nba_stats_leaguegamelog",
+      "url": "https://stats.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=&Direction=DESC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE",
+      "outcome": "network_error",
+      "detail": "TimeoutError: The operation was aborted due to timeout"
+    },
+    {
+      "name": "balldontlie_players",
+      "url": "https://api.balldontlie.io/v1/players?per_page=1",
+      "outcome": "ok",
+      "shape": {
+        "data": {
+          "array(1) of": {
+            "id": "number",
+            "first_name": "string",
+            "last_name": "string",
+            "position": "string",
+            "height": "string",
+            "weight": "string",
+            "jersey_number": "string",
+            "college": "string",
+            "country": "string",
+            "draft_year": "number",
+            "draft_round": "number",
+            "draft_number": "number",
+            "team": "object"
+          }
+        },
+        "meta": {
+          "next_cursor": "number",
+          "per_page": "number"
+        }
+      }
+    },
+    {
+      "name": "balldontlie_stats",
+      "url": "https://api.balldontlie.io/v1/stats?per_page=1",
+      "outcome": "http_error",
+      "status": 401
+    }
+  ]
+}
