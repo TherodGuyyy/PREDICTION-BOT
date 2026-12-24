@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T09:25:47.743Z",
+  "generatedAt": "2026-12-24T09:31:56.999Z",
   "results": [
     {
       "name": "nba_cdn_schedule_browser_headers",
@@ -636,6 +636,191 @@
             }
           }
         },
+        "plays": {
+          "array(465) of": {
+            "id": "string",
+            "sequenceNumber": "string",
+            "type": {
+              "id": "string",
+              "text": "string"
+            },
+            "text": "string",
+            "awayScore": "number",
+            "homeScore": "number",
+            "period": {
+              "number": "number",
+              "displayValue": "string"
+            },
+            "clock": {
+              "displayValue": "string"
+            },
+            "scoringPlay": "boolean",
+            "scoreValue": "number",
+            "team": {
+              "id": "string"
+            },
+            "participants": {
+              "array(3) of": {
+                "athlete": {
+                  "id": "string"
+                }
+              }
+            },
+            "wallclock": "string",
+            "shootingPlay": "boolean",
+            "coordinate": {
+              "x": "number",
+              "y": "number"
+            },
+            "pointsAttempted": "number",
+            "shortDescription": "string"
+          }
+        },
+        "header": {
+          "id": "string",
+          "uid": "string",
+          "season": {
+            "year": "number",
+            "current": "boolean",
+            "type": "number"
+          },
+          "timeValid": "boolean",
+          "competitions": {
+            "array(1) of": {
+              "id": "string",
+              "uid": "string",
+              "date": "string",
+              "neutralSite": "boolean",
+              "conferenceCompetition": "boolean",
+              "boxscoreAvailable": "boolean",
+              "commentaryAvailable": "boolean",
+              "liveAvailable": "boolean",
+              "shotChartAvailable": "boolean",
+              "timeoutsAvailable": "boolean",
+              "possessionArrowAvailable": "boolean",
+              "onWatchESPN": "boolean",
+              "recent": "boolean",
+              "wallclockAvailable": "boolean",
+              "boxscoreSource": "string",
+              "playByPlaySource": "string",
+              "competitors": {
+                "array(2) of": {
+                  "id": "string",
+                  "uid": "string",
+                  "order": "number",
+                  "homeAway": "string",
+                  "winner": "boolean",
+                  "team": {
+                    "id": "string",
+                    "guid": "string",
+                    "uid": "string",
+                    "location": "string",
+                    "name": "string",
+                    "abbreviation": "string",
+                    "displayName": "string",
+                    "color": "string",
+                    "alternateColor": "string",
+                    "logos": "array(16)",
+                    "links": "array(1)"
+                  },
+                  "score": "string",
+                  "linescores": {
+                    "array(4) of": "object"
+                  },
+                  "record": {
+                    "array(3) of": "object"
+                  },
+                  "possession": "boolean"
+                }
+              },
+              "status": {
+                "type": {
+                  "id": "string",
+                  "name": "string",
+                  "state": "string",
+                  "completed": "boolean",
+                  "description": "string",
+                  "detail": "string",
+                  "shortDetail": "string"
+                }
+              },
+              "broadcasts": {
+                "array(1) of": {
+                  "type": {
+                    "id": "string",
+                    "shortName": "string"
+                  },
+                  "market": {
+                    "id": "string",
+                    "type": "string"
+                  },
+                  "media": {
+                    "shortName": "string"
+                  },
+                  "lang": "string",
+                  "region": "string",
+                  "isNational": "boolean"
+                }
+              },
+              "series": {
+                "array(1) of": {
+                  "type": "string",
+                  "title": "string",
+                  "description": "string",
+                  "summary": "string",
+                  "completed": "boolean",
+                  "totalCompetitions": "number",
+                  "competitors": {
+                    "array(2) of": "object"
+                  },
+                  "events": {
+                    "array(3) of": "object"
+                  },
+                  "startDate": "string"
+                }
+              },
+              "boxscoreMinutes": "boolean"
+            }
+          },
+          "links": {
+            "array(6) of": {
+              "rel": {
+                "array(3) of": "string"
+              },
+              "href": "string",
+              "text": "string",
+              "shortText": "string",
+              "isExternal": "boolean",
+              "isPremium": "boolean"
+            }
+          },
+          "league": {
+            "id": "string",
+            "uid": "string",
+            "name": "string",
+            "abbreviation": "string",
+            "shortName": "string",
+            "slug": "string",
+            "isTournament": "boolean",
+            "links": {
+              "array(19) of": {
+                "rel": {
+                  "array(3) of": "string"
+                },
+                "href": "string",
+                "text": "string"
+              }
+            },
+            "logos": {
+              "array(2) of": {
+                "href": "string",
+                "rel": {
+                  "array(2) of": "string"
+                }
+              }
+            }
+          }
+        },
         "article": {
           "id": "number",
           "nowId": "string",
@@ -1010,192 +1195,14 @@
             }
           }
         },
-        "plays": {
-          "array(465) of": {
-            "id": "string",
-            "sequenceNumber": "string",
-            "type": {
-              "id": "string",
-              "text": "string"
-            },
-            "text": "string",
-            "awayScore": "number",
-            "homeScore": "number",
-            "period": {
-              "number": "number",
-              "displayValue": "string"
-            },
-            "clock": {
-              "displayValue": "string"
-            },
-            "scoringPlay": "boolean",
-            "scoreValue": "number",
-            "team": {
-              "id": "string"
-            },
-            "participants": {
-              "array(3) of": {
-                "athlete": {
-                  "id": "string"
-                }
-              }
-            },
-            "wallclock": "string",
-            "shootingPlay": "boolean",
-            "coordinate": {
-              "x": "number",
-              "y": "number"
-            },
-            "pointsAttempted": "number",
-            "shortDescription": "string"
-          }
-        },
-        "header": {
-          "id": "string",
-          "uid": "string",
-          "season": {
-            "year": "number",
-            "current": "boolean",
-            "type": "number"
-          },
-          "timeValid": "boolean",
-          "competitions": {
-            "array(1) of": {
-              "id": "string",
-              "uid": "string",
-              "date": "string",
-              "neutralSite": "boolean",
-              "conferenceCompetition": "boolean",
-              "boxscoreAvailable": "boolean",
-              "commentaryAvailable": "boolean",
-              "liveAvailable": "boolean",
-              "shotChartAvailable": "boolean",
-              "timeoutsAvailable": "boolean",
-              "possessionArrowAvailable": "boolean",
-              "onWatchESPN": "boolean",
-              "recent": "boolean",
-              "wallclockAvailable": "boolean",
-              "boxscoreSource": "string",
-              "playByPlaySource": "string",
-              "competitors": {
-                "array(2) of": {
-                  "id": "string",
-                  "uid": "string",
-                  "order": "number",
-                  "homeAway": "string",
-                  "winner": "boolean",
-                  "team": {
-                    "id": "string",
-                    "guid": "string",
-                    "uid": "string",
-                    "location": "string",
-                    "name": "string",
-                    "abbreviation": "string",
-                    "displayName": "string",
-                    "color": "string",
-                    "alternateColor": "string",
-                    "logos": "array(16)",
-                    "links": "array(1)"
-                  },
-                  "score": "string",
-                  "linescores": {
-                    "array(4) of": "object"
-                  },
-                  "record": {
-                    "array(3) of": "object"
-                  },
-                  "possession": "boolean"
-                }
-              },
-              "status": {
-                "type": {
-                  "id": "string",
-                  "name": "string",
-                  "state": "string",
-                  "completed": "boolean",
-                  "description": "string",
-                  "detail": "string",
-                  "shortDetail": "string"
-                }
-              },
-              "broadcasts": {
-                "array(1) of": {
-                  "type": {
-                    "id": "string",
-                    "shortName": "string"
-                  },
-                  "market": {
-                    "id": "string",
-                    "type": "string"
-                  },
-                  "media": {
-                    "shortName": "string"
-                  },
-                  "lang": "string",
-                  "region": "string",
-                  "isNational": "boolean"
-                }
-              },
-              "series": {
-                "array(1) of": {
-                  "type": "string",
-                  "title": "string",
-                  "description": "string",
-                  "summary": "string",
-                  "completed": "boolean",
-                  "totalCompetitions": "number",
-                  "competitors": {
-                    "array(2) of": "object"
-                  },
-                  "events": {
-                    "array(3) of": "object"
-                  },
-                  "startDate": "string"
-                }
-              },
-              "boxscoreMinutes": "boolean"
-            }
-          },
-          "links": {
-            "array(6) of": {
-              "rel": {
-                "array(3) of": "string"
-              },
-              "href": "string",
-              "text": "string",
-              "shortText": "string",
-              "isExternal": "boolean",
-              "isPremium": "boolean"
-            }
-          },
-          "league": {
-            "id": "string",
-            "uid": "string",
-            "name": "string",
-            "abbreviation": "string",
-            "shortName": "string",
-            "slug": "string",
-            "isTournament": "boolean",
-            "links": {
-              "array(19) of": {
-                "rel": {
-                  "array(3) of": "string"
-                },
-                "href": "string",
-                "text": "string"
-              }
-            },
-            "logos": {
-              "array(2) of": {
-                "href": "string",
-                "rel": {
-                  "array(2) of": "string"
-                }
-              }
-            }
-          }
-        },
         "wallclockAvailable": "boolean",
+        "winprobability": {
+          "array(465) of": {
+            "homeWinPercentage": "number",
+            "tiePercentage": "number",
+            "playId": "string"
+          }
+        },
         "meta": {
           "gp_topic": "string",
           "gameSwitcherEnabled": "boolean",
@@ -1205,13 +1212,6 @@
           "lastPlayWallClock": "string",
           "gameState": "string",
           "syncUrl": "string"
-        },
-        "winprobability": {
-          "array(465) of": {
-            "homeWinPercentage": "number",
-            "tiePercentage": "number",
-            "playId": "string"
-          }
         },
         "standings": {
           "fullViewLink": {
@@ -1240,6 +1240,145 @@
             }
           },
           "isSameConference": "boolean"
+        }
+      },
+      "sample": {
+        "keys": [
+          "minutes",
+          "points",
+          "fieldGoalsMade-fieldGoalsAttempted",
+          "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+          "freeThrowsMade-freeThrowsAttempted",
+          "rebounds",
+          "assists",
+          "turnovers",
+          "steals",
+          "blocks",
+          "offensiveRebounds",
+          "defensiveRebounds",
+          "fouls",
+          "plusMinus"
+        ],
+        "athleteEntryKeys": [
+          "active",
+          "athlete",
+          "starter",
+          "didNotPlay",
+          "reason",
+          "ejected",
+          "stats"
+        ],
+        "athleteKeys": [
+          "id",
+          "uid",
+          "guid",
+          "displayName",
+          "shortName",
+          "links",
+          "headshot",
+          "jersey",
+          "position"
+        ],
+        "statsExample": [
+          "22",
+          "8",
+          "3-7",
+          "2-6",
+          "0-0",
+          "1",
+          "5",
+          "2",
+          "0",
+          "0",
+          "0",
+          "1",
+          "3",
+          "-15"
+        ],
+        "starterValues": [
+          "true",
+          "false"
+        ],
+        "dnpFlagValues": [
+          "false"
+        ],
+        "emptyStatsRows": 0,
+        "headerShape": {
+          "id": "string",
+          "uid": "string",
+          "season": {
+            "year": "number",
+            "current": "boolean",
+            "type": "number"
+          },
+          "timeValid": "boolean",
+          "competitions": {
+            "array(1) of": {
+              "id": "string",
+              "uid": "string",
+              "date": "string",
+              "neutralSite": "boolean",
+              "conferenceCompetition": "boolean",
+              "boxscoreAvailable": "boolean",
+              "commentaryAvailable": "boolean",
+              "liveAvailable": "boolean",
+              "shotChartAvailable": "boolean",
+              "timeoutsAvailable": "boolean",
+              "possessionArrowAvailable": "boolean",
+              "onWatchESPN": "boolean",
+              "recent": "boolean",
+              "wallclockAvailable": "boolean",
+              "boxscoreSource": "string",
+              "playByPlaySource": "string",
+              "competitors": {
+                "array(2) of": "object"
+              },
+              "status": {
+                "type": "object"
+              },
+              "broadcasts": {
+                "array(1) of": "object"
+              },
+              "series": {
+                "array(1) of": "object"
+              },
+              "boxscoreMinutes": "boolean"
+            }
+          },
+          "links": {
+            "array(6) of": {
+              "rel": {
+                "array(3) of": "string"
+              },
+              "href": "string",
+              "text": "string",
+              "shortText": "string",
+              "isExternal": "boolean",
+              "isPremium": "boolean"
+            }
+          },
+          "league": {
+            "id": "string",
+            "uid": "string",
+            "name": "string",
+            "abbreviation": "string",
+            "shortName": "string",
+            "slug": "string",
+            "isTournament": "boolean",
+            "links": {
+              "array(19) of": {
+                "rel": "array(3)",
+                "href": "string",
+                "text": "string"
+              }
+            },
+            "logos": {
+              "array(2) of": {
+                "href": "string",
+                "rel": "array(2)"
+              }
+            }
+          }
         }
       }
     },
