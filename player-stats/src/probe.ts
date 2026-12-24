@@ -55,6 +55,36 @@ export async function runCheck(name: string, url: string, fetchJson: Fetcher, ma
 }
 
 const CDN = 'https://cdn.nba.com/static/json';
+const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
+
+/** Headers a normal browser on nba.com would send. The first probe run got 403 without them. */
+const BROWSER_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+  Referer: 'https://www.nba.com/',
+  Origin: 'https://www.nba.com',
+  'Accept-Language': 'en-US,en;q=0.9',
+};
+
+/** ESPN dates look like 20261223. */
+export function espnDate(daysAgo: number, now: Date = new Date()): string {
+  const d = new Date(now.getTime() - daysAgo * 86_400_000);
+  return d.toISOString().slice(0, 10).replace(/-/g, '');
+}
+
+/** First finished game in an ESPN scoreboard answer (shape verified at run time). */
+export function firstCompletedEspnEventId(scoreboard: unknown): string | undefined {
+  const events = (scoreboard as { events?: unknown })?.events;
+  if (!Array.isArray(events)) {
+    return undefined;
+  }
+  for (const event of events) {
+    const e = event as { id?: unknown; status?: { type?: { completed?: unknown } } };
+    if (e.status?.type?.completed === true && typeof e.id === 'string') {
+      return e.id;
+    }
+  }
+  return undefined;
+}
 
 /** Picks the most recent finished game id from the NBA CDN schedule (shape verified at run time). */
 export function latestFinishedGameId(schedule: unknown): string | undefined {
@@ -83,26 +113,36 @@ async function main(): Promise<void> {
   const fetchJson: Fetcher = (url) => client.getJson(url);
   const results: ProbeResult[] = [];
 
-  // 1. NBA's own public data files (no key, free).
-  const scheduleUrl = `${CDN}/staticData/scheduleLeagueV2.json`;
+  // 1. NBA's own public data files (no key). Plain requests got 403, so use browser headers.
+  const cdn = new JsonHttpClient({}, { maxRetries: 1, baseDelayMs: 500, timeoutMs: 20_000, headers: BROWSER_HEADERS });
+  const cdnFetch: Fetcher = (url) => cdn.getJson(url);
   let scheduleBody: unknown;
-  const scheduleResult = await runCheck('nba_cdn_schedule', scheduleUrl, async (url) => {
-    scheduleBody = await fetchJson(url);
+  results.push(await runCheck('nba_cdn_schedule_browser_headers', `${CDN}/staticData/scheduleLeagueV2.json`, async (url) => {
+    scheduleBody = await cdnFetch(url);
     return scheduleBody;
-  }, 4);
-  results.push(scheduleResult);
-
-  results.push(await runCheck('nba_cdn_todays_scoreboard', `${CDN}/liveData/scoreboard/todaysScoreboard_00.json`, fetchJson, 4));
-
+  }, 4));
+  results.push(await runCheck('nba_cdn_scoreboard_browser_headers', `${CDN}/liveData/scoreboard/todaysScoreboard_00.json`, cdnFetch, 4));
   const gameId = scheduleBody ? latestFinishedGameId(scheduleBody) : undefined;
   if (gameId) {
-    results.push(await runCheck('nba_cdn_boxscore', `${CDN}/liveData/boxscore/boxscore_${gameId}.json`, fetchJson, 6));
+    results.push(await runCheck('nba_cdn_boxscore_browser_headers', `${CDN}/liveData/boxscore/boxscore_${gameId}.json`, cdnFetch, 6));
   } else {
-    results.push({ name: 'nba_cdn_boxscore', url: `${CDN}/liveData/boxscore/boxscore_<gameId>.json`, outcome: 'skipped', detail: 'no finished game found in the schedule' });
+    results.push({ name: 'nba_cdn_boxscore_browser_headers', url: `${CDN}/liveData/boxscore/boxscore_<gameId>.json`, outcome: 'skipped', detail: 'no finished game found in the schedule' });
   }
 
-  // 2. Other free sources, to know our fall-backs.
-  results.push(await runCheck('espn_scoreboard', 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard', fetchJson, 3));
+  // 2. ESPN's public site API (worked in the first run): box scores, per-player game logs, injuries.
+  let yesterdayBody: unknown;
+  results.push(await runCheck('espn_scoreboard_yesterday', `${ESPN}/scoreboard?dates=${espnDate(1)}`, async (url) => {
+    yesterdayBody = await fetchJson(url);
+    return yesterdayBody;
+  }, 4));
+  const eventId = yesterdayBody ? firstCompletedEspnEventId(yesterdayBody) : undefined;
+  if (eventId) {
+    results.push(await runCheck('espn_game_summary', `${ESPN}/summary?event=${eventId}`, fetchJson, 7));
+  } else {
+    results.push({ name: 'espn_game_summary', url: `${ESPN}/summary?event=<id>`, outcome: 'skipped', detail: 'no finished game yesterday' });
+  }
+  results.push(await runCheck('espn_injuries', `${ESPN}/injuries`, fetchJson, 5));
+  results.push(await runCheck('espn_athlete_gamelog', 'https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3112335/gamelog', fetchJson, 5));
   results.push(await runCheck('nba_stats_leaguegamelog', 'https://stats.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=&Direction=DESC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE', fetchJson, 3));
 
   // 3. balldontlie: which parts does OUR free key allow? (key comes from the environment only)

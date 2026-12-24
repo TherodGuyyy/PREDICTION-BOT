@@ -1,5 +1,5 @@
 import { HttpStatusError, NetworkError, ParseError } from '../src/errors';
-import { latestFinishedGameId, runCheck } from '../src/probe';
+import { espnDate, firstCompletedEspnEventId, latestFinishedGameId, runCheck } from '../src/probe';
 import { describeShape } from '../src/shape';
 
 describe('describeShape', () => {
@@ -55,5 +55,25 @@ describe('latestFinishedGameId', () => {
   it('returns undefined for an unexpected shape', () => {
     expect(latestFinishedGameId({})).toBeUndefined();
     expect(latestFinishedGameId(null)).toBeUndefined();
+  });
+});
+
+describe('ESPN helpers', () => {
+  it('formats dates the way ESPN expects', () => {
+    expect(espnDate(1, new Date('2026-12-24T02:00:00Z'))).toBe('20261223');
+    expect(espnDate(0, new Date('2026-01-05T23:59:00Z'))).toBe('20260105');
+  });
+
+  it('picks the first finished event and ignores the rest', () => {
+    const board = {
+      events: [
+        { id: '1', status: { type: { completed: false } } },
+        { id: '2', status: { type: { completed: true } } },
+        { id: '3', status: { type: { completed: true } } },
+      ],
+    };
+    expect(firstCompletedEspnEventId(board)).toBe('2');
+    expect(firstCompletedEspnEventId({ events: [] })).toBeUndefined();
+    expect(firstCompletedEspnEventId(undefined)).toBeUndefined();
   });
 });
