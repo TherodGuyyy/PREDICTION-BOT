@@ -1,0 +1,59 @@
+import { HttpStatusError, NetworkError, ParseError } from '../src/errors';
+import { latestFinishedGameId, runCheck } from '../src/probe';
+import { describeShape } from '../src/shape';
+
+describe('describeShape', () => {
+  it('maps objects, arrays and primitives without keeping the data', () => {
+    const shape = describeShape({ id: '0022600321', score: 101, players: [{ name: 'A', mins: 'PT28M00.00S' }, { name: 'B' }], note: null });
+    expect(shape).toEqual({
+      id: 'string',
+      score: 'number',
+      players: { 'array(2) of': { name: 'string', mins: 'string' } },
+      note: 'null',
+    });
+  });
+
+  it('stops at the depth limit and reports empty arrays', () => {
+    expect(describeShape({ a: { b: { c: 1 } } }, 2)).toEqual({ a: { b: 'object' } });
+    expect(describeShape([])).toBe('array(0)');
+  });
+});
+
+describe('runCheck', () => {
+  it('returns a shape on success', async () => {
+    const r = await runCheck('x', 'https://e.test', async () => ({ ok: true }));
+    expect(r).toMatchObject({ outcome: 'ok', shape: { ok: 'boolean' } });
+  });
+
+  it('turns each specific failure into its own row instead of crashing', async () => {
+    const status = await runCheck('x', 'u', async () => { throw new HttpStatusError('u', 403); });
+    expect(status).toMatchObject({ outcome: 'http_error', status: 403 });
+    const net = await runCheck('x', 'u', async () => { throw new NetworkError('u', { cause: new Error('boom') }); });
+    expect(net).toMatchObject({ outcome: 'network_error', detail: 'Error: boom' });
+    const bad = await runCheck('x', 'u', async () => { throw new ParseError('not json'); });
+    expect(bad).toMatchObject({ outcome: 'bad_json' });
+  });
+
+  it('does not hide a genuine bug', async () => {
+    await expect(runCheck('x', 'u', async () => { throw new RangeError('bug'); })).rejects.toThrow(RangeError);
+  });
+});
+
+describe('latestFinishedGameId', () => {
+  it('returns the last finished game in date order', () => {
+    const schedule = {
+      leagueSchedule: {
+        gameDates: [
+          { games: [{ gameId: '001', gameStatus: 3 }, { gameId: '002', gameStatus: 3 }] },
+          { games: [{ gameId: '003', gameStatus: 3 }, { gameId: '004', gameStatus: 1 }] },
+        ],
+      },
+    };
+    expect(latestFinishedGameId(schedule)).toBe('003');
+  });
+
+  it('returns undefined for an unexpected shape', () => {
+    expect(latestFinishedGameId({})).toBeUndefined();
+    expect(latestFinishedGameId(null)).toBeUndefined();
+  });
+});

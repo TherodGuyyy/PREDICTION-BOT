@@ -1,0 +1,50 @@
+name: Player Stats Source Probe
+
+# Runs whenever the probe code changes (so pushing it is enough to run it),
+# or by hand from the Actions tab. It saves what it learned to
+# player-stats/data/probe-report.json and commits that file back.
+on:
+  push:
+    paths:
+      - "player-stats/src/probe.ts"
+      - "player-stats/src/shape.ts"
+      - ".github/workflows/player-stats-probe.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # needed to commit the report back
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: player-stats
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: player-stats/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run the probe
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: npx tsx src/probe.ts
+
+      - name: Commit the report
+        working-directory: .
+        run: |
+          git config user.name "player-stats-probe"
+          git config user.email "actions@users.noreply.github.com"
+          git add player-stats/data/probe-report.json
+          git diff --cached --quiet || git commit -m "Player stats probe report [skip ci]"
+          git pull --rebase || true
+          git push || true

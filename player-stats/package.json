@@ -1,0 +1,22 @@
+{
+  "name": "nba-player-stats-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NBA player stats model with Telegram alerts, built on free data only",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "jest",
+    "probe": "tsx src/probe.ts"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

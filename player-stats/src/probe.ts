@@ -1,0 +1,131 @@
+/**
+ * Source probe: "which FREE places can give us NBA player stats, and what does their data look like?"
+ *
+ * Run by the GitHub Action `player-stats-probe.yml`. It has to run on GitHub's
+ * computers (not on a laptop or in the chat) because some sites treat cloud
+ * machines differently from home internet, and the bot will run on GitHub too.
+ * The result is saved to data/probe-report.json and committed back to the repo.
+ *
+ * Nothing secret is written to the report: only HTTP status codes and the
+ * NAMES of the fields each site returns.
+ */
+
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+import { HttpStatusError, NetworkError, ParseError } from './errors';
+import { JsonHttpClient } from './http';
+import { createLogger } from './logger';
+import { describeShape, Shape } from './shape';
+
+const log = createLogger('probe');
+
+export interface ProbeResult {
+  name: string;
+  url: string;
+  outcome: 'ok' | 'http_error' | 'network_error' | 'bad_json' | 'skipped';
+  status?: number;
+  detail?: string;
+  shape?: Shape;
+}
+
+type Fetcher = (url: string) => Promise<unknown>;
+
+/** Runs one check and turns every kind of failure into a plain result row. Never throws. */
+export async function runCheck(name: string, url: string, fetchJson: Fetcher, maxDepth = 5): Promise<ProbeResult> {
+  try {
+    const body = await fetchJson(url);
+    log.info('probe_ok', { name, url });
+    return { name, url, outcome: 'ok', shape: describeShape(body, maxDepth) };
+  } catch (err) {
+    if (err instanceof HttpStatusError) {
+      log.warn('probe_http_error', { name, url, status: err.status });
+      return { name, url, outcome: 'http_error', status: err.status };
+    }
+    if (err instanceof NetworkError) {
+      log.warn('probe_network_error', { name, url });
+      return { name, url, outcome: 'network_error', detail: String(err.cause ?? err.message) };
+    }
+    if (err instanceof ParseError) {
+      log.warn('probe_bad_json', { name, url });
+      return { name, url, outcome: 'bad_json', detail: err.message };
+    }
+    throw err; // a bug in the probe itself: do not hide it
+  }
+}
+
+const CDN = 'https://cdn.nba.com/static/json';
+
+/** Picks the most recent finished game id from the NBA CDN schedule (shape verified at run time). */
+export function latestFinishedGameId(schedule: unknown): string | undefined {
+  const dates = (schedule as { leagueSchedule?: { gameDates?: unknown } })?.leagueSchedule?.gameDates;
+  if (!Array.isArray(dates)) {
+    return undefined;
+  }
+  let found: string | undefined;
+  for (const day of dates) {
+    const games = (day as { games?: unknown })?.games;
+    if (!Array.isArray(games)) {
+      continue;
+    }
+    for (const game of games) {
+      const g = game as { gameId?: unknown; gameStatus?: unknown };
+      if (g.gameStatus === 3 && typeof g.gameId === 'string') {
+        found = g.gameId; // dates are in order, so the last one wins
+      }
+    }
+  }
+  return found;
+}
+
+async function main(): Promise<void> {
+  const client = new JsonHttpClient({}, { maxRetries: 1, baseDelayMs: 500, timeoutMs: 20_000 });
+  const fetchJson: Fetcher = (url) => client.getJson(url);
+  const results: ProbeResult[] = [];
+
+  // 1. NBA's own public data files (no key, free).
+  const scheduleUrl = `${CDN}/staticData/scheduleLeagueV2.json`;
+  let scheduleBody: unknown;
+  const scheduleResult = await runCheck('nba_cdn_schedule', scheduleUrl, async (url) => {
+    scheduleBody = await fetchJson(url);
+    return scheduleBody;
+  }, 4);
+  results.push(scheduleResult);
+
+  results.push(await runCheck('nba_cdn_todays_scoreboard', `${CDN}/liveData/scoreboard/todaysScoreboard_00.json`, fetchJson, 4));
+
+  const gameId = scheduleBody ? latestFinishedGameId(scheduleBody) : undefined;
+  if (gameId) {
+    results.push(await runCheck('nba_cdn_boxscore', `${CDN}/liveData/boxscore/boxscore_${gameId}.json`, fetchJson, 6));
+  } else {
+    results.push({ name: 'nba_cdn_boxscore', url: `${CDN}/liveData/boxscore/boxscore_<gameId>.json`, outcome: 'skipped', detail: 'no finished game found in the schedule' });
+  }
+
+  // 2. Other free sources, to know our fall-backs.
+  results.push(await runCheck('espn_scoreboard', 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard', fetchJson, 3));
+  results.push(await runCheck('nba_stats_leaguegamelog', 'https://stats.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=&Direction=DESC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE', fetchJson, 3));
+
+  // 3. balldontlie: which parts does OUR free key allow? (key comes from the environment only)
+  const key = process.env.BALLDONTLIE_API_KEY;
+  if (key) {
+    const bdl = new JsonHttpClient({}, { maxRetries: 1, baseDelayMs: 500, timeoutMs: 20_000, headers: { Authorization: key } });
+    const bdlFetch: Fetcher = (url) => bdl.getJson(url);
+    results.push(await runCheck('balldontlie_players', 'https://api.balldontlie.io/v1/players?per_page=1', bdlFetch, 3));
+    results.push(await runCheck('balldontlie_stats', 'https://api.balldontlie.io/v1/stats?per_page=1', bdlFetch, 4));
+  } else {
+    results.push({ name: 'balldontlie', url: 'https://api.balldontlie.io', outcome: 'skipped', detail: 'BALLDONTLIE_API_KEY not set' });
+  }
+
+  const report = { generatedAt: new Date().toISOString(), results };
+  const outPath = process.env.PROBE_OUT ?? 'data/probe-report.json';
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, `${JSON.stringify(report, null, 2)}\n`);
+  log.info('probe_report_written', { outPath, checks: results.length, ok: results.filter((r) => r.outcome === 'ok').length });
+}
+
+if (require.main === module) {
+  main().catch((err: unknown) => {
+    log.error('probe_crashed', { error: err });
+    process.exitCode = 1;
+  });
+}
