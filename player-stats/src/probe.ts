@@ -27,16 +27,24 @@ export interface ProbeResult {
   status?: number;
   detail?: string;
   shape?: Shape;
+  /** Small facts pulled out of the answer (for example the distinct status words). Never personal data. */
+  sample?: unknown;
 }
 
 type Fetcher = (url: string) => Promise<unknown>;
 
 /** Runs one check and turns every kind of failure into a plain result row. Never throws. */
-export async function runCheck(name: string, url: string, fetchJson: Fetcher, maxDepth = 5): Promise<ProbeResult> {
+export async function runCheck(
+  name: string,
+  url: string,
+  fetchJson: Fetcher,
+  maxDepth = 5,
+  extract?: (body: unknown) => unknown,
+): Promise<ProbeResult> {
   try {
     const body = await fetchJson(url);
     log.info('probe_ok', { name, url });
-    return { name, url, outcome: 'ok', shape: describeShape(body, maxDepth) };
+    return { name, url, outcome: 'ok', shape: describeShape(body, maxDepth), sample: extract ? extract(body) : undefined };
   } catch (err) {
     if (err instanceof HttpStatusError) {
       log.warn('probe_http_error', { name, url, status: err.status });
@@ -64,6 +72,59 @@ const BROWSER_HEADERS = {
   Origin: 'https://www.nba.com',
   'Accept-Language': 'en-US,en;q=0.9',
 };
+
+function asArray(value: unknown): unknown[] {
+  return Array.isArray(value) ? value : [];
+}
+
+/**
+ * From ESPN's injury list: which status words and injury types exist, and what an athlete record
+ * contains (field names only). No names or health details are kept.
+ */
+export function injurySample(body: unknown): unknown {
+  const statuses = new Set<string>();
+  const types = new Set<string>();
+  const details = new Set<string>();
+  let athleteShape: Shape | undefined;
+  let teamKeys: string[] = [];
+  for (const team of asArray((body as { injuries?: unknown })?.injuries)) {
+    teamKeys = teamKeys.length ? teamKeys : Object.keys(team as object);
+    for (const entry of asArray((team as { injuries?: unknown }).injuries)) {
+      const e = entry as { status?: unknown; type?: unknown; details?: unknown; athlete?: unknown };
+      if (typeof e.status === 'string') {
+        statuses.add(e.status);
+      }
+      if (e.type !== undefined) {
+        types.add(JSON.stringify(e.type));
+      }
+      if (e.details && typeof e.details === 'object') {
+        Object.keys(e.details).forEach((k) => details.add(k));
+      }
+      athleteShape = athleteShape ?? describeShape(e.athlete, 3);
+    }
+  }
+  return {
+    statuses: [...statuses].sort(),
+    types: [...types].sort().slice(0, 10),
+    detailKeys: [...details].sort(),
+    teamKeys,
+    athleteShape,
+  };
+}
+
+/** From ESPN's per-player game log: the stat column names and where the per-game rows live. */
+export function gamelogSample(body: unknown): unknown {
+  const b = (body ?? {}) as { labels?: unknown; names?: unknown; seasonTypes?: unknown };
+  const first = asArray(b.seasonTypes)[0] as { categories?: unknown } | undefined;
+  const category = asArray(first?.categories)[0];
+  return {
+    topLevelKeys: body && typeof body === 'object' ? Object.keys(body) : [],
+    labels: b.labels,
+    names: b.names,
+    seasonTypesFirst: describeShape(first, 5),
+    firstCategoryKeys: category && typeof category === 'object' ? Object.keys(category) : [],
+  };
+}
 
 /** ESPN dates look like 20261223. */
 export function espnDate(daysAgo: number, now: Date = new Date()): string {
@@ -141,8 +202,8 @@ async function main(): Promise<void> {
   } else {
     results.push({ name: 'espn_game_summary', url: `${ESPN}/summary?event=<id>`, outcome: 'skipped', detail: 'no finished game yesterday' });
   }
-  results.push(await runCheck('espn_injuries', `${ESPN}/injuries`, fetchJson, 5));
-  results.push(await runCheck('espn_athlete_gamelog', 'https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3112335/gamelog', fetchJson, 5));
+  results.push(await runCheck('espn_injuries', `${ESPN}/injuries`, fetchJson, 5, injurySample));
+  results.push(await runCheck('espn_athlete_gamelog', 'https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3112335/gamelog', fetchJson, 3, gamelogSample));
   results.push(await runCheck('nba_stats_leaguegamelog', 'https://stats.nba.com/stats/leaguegamelog?Counter=0&DateFrom=&DateTo=&Direction=DESC&LeagueID=00&PlayerOrTeam=P&Season=2026-27&SeasonType=Regular+Season&Sorter=DATE', fetchJson, 3));
 
   // 3. balldontlie: which parts does OUR free key allow? (key comes from the environment only)

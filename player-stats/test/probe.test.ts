@@ -1,5 +1,5 @@
 import { HttpStatusError, NetworkError, ParseError } from '../src/errors';
-import { espnDate, firstCompletedEspnEventId, latestFinishedGameId, runCheck } from '../src/probe';
+import { espnDate, firstCompletedEspnEventId, gamelogSample, injurySample, latestFinishedGameId, runCheck } from '../src/probe';
 import { describeShape } from '../src/shape';
 
 describe('describeShape', () => {
@@ -75,5 +75,32 @@ describe('ESPN helpers', () => {
     expect(firstCompletedEspnEventId(board)).toBe('2');
     expect(firstCompletedEspnEventId({ events: [] })).toBeUndefined();
     expect(firstCompletedEspnEventId(undefined)).toBeUndefined();
+  });
+});
+
+describe('samples that keep structure but no personal data', () => {
+  it('lists distinct injury status words and athlete field names only', () => {
+    const body = {
+      injuries: [
+        { id: '1', displayName: 'Team A', injuries: [
+          { status: 'Out', type: { name: 'x' }, details: { returnDate: '2026-12-30' }, athlete: { id: '9', displayName: 'Secret Name' } },
+          { status: 'Day-To-Day', athlete: { id: '10' } },
+        ] },
+        { id: '2', displayName: 'Team B', injuries: [{ status: 'Out', athlete: { id: '11' } }] },
+      ],
+    };
+    const sample = injurySample(body) as { statuses: string[]; detailKeys: string[]; athleteShape: unknown };
+    expect(sample.statuses).toEqual(['Day-To-Day', 'Out']);
+    expect(sample.detailKeys).toEqual(['returnDate']);
+    expect(JSON.stringify(sample)).not.toContain('Secret Name');
+    expect(sample.athleteShape).toEqual({ id: 'string', displayName: 'string' });
+  });
+
+  it('reports game log column names and survives an odd answer', () => {
+    const sample = gamelogSample({ labels: ['MIN', 'PTS'], names: ['minutes', 'points'], seasonTypes: [{ displayName: 'Regular Season', categories: [{ events: [{ eventId: '1', stats: ['30', '20'] }] }] }] }) as { labels: string[]; firstCategoryKeys: string[] };
+    expect(sample.labels).toEqual(['MIN', 'PTS']);
+    expect(sample.firstCategoryKeys).toEqual(['events']);
+    expect(() => gamelogSample(null)).not.toThrow();
+    expect(() => injurySample(undefined)).not.toThrow();
   });
 });
