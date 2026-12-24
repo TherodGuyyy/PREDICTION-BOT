@@ -59,6 +59,13 @@ export interface Boxscore {
 
 /** What the rest of the bot needs from "a source of NBA games". Adapters implement this. */
 export interface GameFeed {
-  getSchedule(): Promise<ScheduledGame[]>;
+  /** All games on one calendar day (US date, format YYYY-MM-DD). */
+  getGamesOn(date: string): Promise<ScheduledGame[]>;
   getBoxscore(gameId: string): Promise<Boxscore>;
+}
+
+/** Where finished player lines are kept between runs (a file today, could be a database later). */
+export interface HistoryStore {
+  load(): Promise<PlayerLine[]>;
+  save(lines: readonly PlayerLine[]): Promise<void>;
 }

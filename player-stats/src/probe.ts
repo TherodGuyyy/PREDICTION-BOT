@@ -112,6 +112,25 @@ export function injurySample(body: unknown): unknown {
   };
 }
 
+/** From ESPN's game summary: what one box-score player row looks like (field names only, no people). */
+export function summarySample(body: unknown): unknown {
+  const root = (body ?? {}) as { boxscore?: { players?: unknown }; header?: unknown };
+  const team = asArray(root.boxscore?.players)[0] as { statistics?: unknown } | undefined;
+  const block = asArray(team?.statistics)[0] as { keys?: unknown; athletes?: unknown } | undefined;
+  const first = asArray(block?.athletes)[0] as { athlete?: unknown; stats?: unknown } | undefined;
+  const athletes = asArray(block?.athletes) as Array<Record<string, unknown>>;
+  return {
+    keys: block?.keys,
+    athleteEntryKeys: first && typeof first === 'object' ? Object.keys(first) : [],
+    athleteKeys: first?.athlete && typeof first.athlete === 'object' ? Object.keys(first.athlete) : [],
+    statsExample: first?.stats,
+    starterValues: [...new Set(athletes.map((a) => String(a.starter)))],
+    dnpFlagValues: [...new Set(athletes.map((a) => String(a.didNotPlay)))],
+    emptyStatsRows: athletes.filter((a) => asArray(a.stats).length === 0).length,
+    headerShape: describeShape(root.header, 4),
+  };
+}
+
 /** From ESPN's per-player game log: the stat column names and where the per-game rows live. */
 export function gamelogSample(body: unknown): unknown {
   const b = (body ?? {}) as { labels?: unknown; names?: unknown; seasonTypes?: unknown };
@@ -198,7 +217,7 @@ async function main(): Promise<void> {
   }, 4));
   const eventId = yesterdayBody ? firstCompletedEspnEventId(yesterdayBody) : undefined;
   if (eventId) {
-    results.push(await runCheck('espn_game_summary', `${ESPN}/summary?event=${eventId}`, fetchJson, 7));
+    results.push(await runCheck('espn_game_summary', `${ESPN}/summary?event=${eventId}`, fetchJson, 7, summarySample));
   } else {
     results.push({ name: 'espn_game_summary', url: `${ESPN}/summary?event=<id>`, outcome: 'skipped', detail: 'no finished game yesterday' });
   }
