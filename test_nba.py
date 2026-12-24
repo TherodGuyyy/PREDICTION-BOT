@@ -94,6 +94,13 @@ def totals(line, over=1.91, under=1.91):
     return {"line": line, "over_odds": over, "under_odds": under, "market_id": 3}
 
 
+@pytest.fixture(autouse=True)
+def moneyline_tips_on_for_logic_tests(monkeypatch):
+    """Moneyline tips are paused in production (see nba_model.MONEYLINE_TIPS_ENABLED); the
+    existing logic tests exercise them, so switch them on here. Tests of the pause override this."""
+    monkeypatch.setattr(nm, "MONEYLINE_TIPS_ENABLED", True)
+
+
 def market(ml=None, spread=None, totals_=None):
     return {"moneyline": ml, "spread": spread or [], "totals": totals_ or []}
 
@@ -725,3 +732,24 @@ def test_digest_shows_halves_and_quarters_when_available():
     text = nm.format_digest([p], "d")[0]
     assert "Halves" in text and "1st half" in text and "Quarters" in text and "Q4" in text
     assert "margin" not in text.lower()
+
+
+def test_moneyline_tips_are_paused_by_default():
+    import importlib
+    assert importlib.reload(nm).MONEYLINE_TIPS_ENABLED is False
+
+
+def test_pause_removes_only_moneyline_tips(monkeypatch):
+    # scenario 1: a quarter-winner tip that exists while moneyline tips are on
+    home = form(diff=10, q_scored=[33] * 4, q_allowed=[23] * 4)
+    away = form(diff=-10, q_scored=[23] * 4, q_allowed=[33] * 4)
+    q1_market = market(ml={"home_odds": 1.55, "away_odds": 2.8})
+    on = nm.find_period_tips(GAME, home, away, "q1", q1_market)
+    assert [t["type"] for t in on] == ["moneyline"]
+    monkeypatch.setattr(nm, "MONEYLINE_TIPS_ENABLED", False)
+    assert nm.find_period_tips(GAME, home, away, "q1", q1_market) == []
+
+    # scenario 2: a handicap tip is NOT affected by the pause
+    strong, weak = form(diff=10), form(diff=-10)
+    tips = nm.find_period_tips(GAME, strong, weak, "full", market(spread=spread_pair(-5.5)))
+    assert [t["type"] for t in tips] == ["handicap"]

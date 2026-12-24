@@ -71,6 +71,11 @@ MARKET_BLEND = 0.5
 TOTAL_MARKET_WEIGHT = 0.7
 FATIGUE_TOTAL_PENALTY = 1.0
 NBA_MAX_TIPS_PER_DAY = 8
+# PAUSED 2026-12-24: the 13 settled moneyline tips (one-sided-odds games excluded) won 46% while
+# the model claimed about 65%, and break-even was 58%. Handicap tips (38) won 68%. Winner
+# predictions are still recorded in the ledger, so the evidence keeps building; set this to
+# True again once the ledger shows winner picks are calibrated and profitable.
+MONEYLINE_TIPS_ENABLED = False
 LEAGUE = "NBA"
 
 # key -> label, share of the game, which quarters it covers, TheRundown period id, form shrink
@@ -353,7 +358,8 @@ def find_period_tips(game, home_form, away_form, key, market):
     # fake 25-35% "edges" in the ledger (Portland games, 2026-11 and 2026-12).
     market_checked = view["market_p_home"] is not None
     tips = [
-        _best(_winner_candidates(game, view, market.get("moneyline") or {}, key)) if market_checked else None,
+        _best(_winner_candidates(game, view, market.get("moneyline") or {}, key))
+        if market_checked and MONEYLINE_TIPS_ENABLED else None,
         _best(_handicap_candidates(game, view, market.get("spread") or [], key)) if market_checked else None,
         _best(_totals_candidates(game, view, market.get("totals") or [], key)),
     ]
