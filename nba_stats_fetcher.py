@@ -34,6 +34,7 @@ import time
 
 import requests
 
+import nba_ratings
 from config import BALLDONTLIE_API_KEY, BALLDONTLIE_BASE_URL, MIN_GAMES_FOR_ANALYSIS
 from structured_logging import get_logger
 
@@ -42,14 +43,16 @@ log = get_logger("nba_stats")
 # NBA 2026-27 regular season opened Tuesday 2026-10-20. Update every October.
 # Can also be overridden with an NBA_SEASON_START environment variable (YYYY-MM-DD).
 REGULAR_SEASON_START = datetime.date(2026, 10, 20)
-HISTORY_DAYS = 35            # how far back to download finished games
+HISTORY_DAYS = 250           # effectively 'since opening night': opponent-adjusted ratings need the whole season
+RATING_RIDGE = 5.0           # see nba_ratings.py; chosen by the 2026-12-24 backtest
+RATING_HALF_LIFE_DAYS = None # every game this season counts equally (also from the backtest)
 FORM_GAMES = 10              # a team's "recent form" = its last 10 finished games
 UPCOMING_WINDOW_HOURS = 24   # only analyse games starting within the next 24h
 MIN_SECONDS_BETWEEN_REQUESTS = 13.0   # free tier: 5/min, so just over 12s apart
 MAX_RETRIES = 3
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 ACCESS_STATUSES = (401, 403)
-MAX_PAGES = 10
+MAX_PAGES = 16               # 100 games a page: a full season plus playoffs is ~1,400 games
 UPCOMING_STATES = ("scheduled", "")   # skip in-progress, postponed, cancelled
 
 
@@ -301,6 +304,7 @@ class NbaStats:
         self._today = today or datetime.date.today()
         self._now = now or datetime.datetime.now(datetime.timezone.utc)
         self._history = None
+        self._ratings = {}
 
     def _season_start(self):
         override = os.environ.get("NBA_SEASON_START")
@@ -333,8 +337,20 @@ class NbaStats:
         """Every finished game since opening night (already downloaded for team form, so no extra request)."""
         return self._load_history()
 
+    def _team_ratings(self, as_of_date):
+        """Opponent-adjusted ratings from games before `as_of_date`, computed once per date."""
+        if as_of_date not in self._ratings:
+            self._ratings[as_of_date] = nba_ratings.fit_ratings(
+                self._load_history(), as_of_date, ridge=RATING_RIDGE, half_life_days=RATING_HALF_LIFE_DAYS)
+        return self._ratings[as_of_date]
+
     def team_form(self, team_id, as_of_date=None):
-        return compute_team_form(self._load_history(), team_id, as_of_date or self._today)
+        day = as_of_date or self._today
+        form = compute_team_form(self._load_history(), team_id, day)
+        if form is None:
+            return None
+        rating = self._team_ratings(day).get(team_id)
+        return {**form, "rating": None if rating is None else round(rating, 2)}
 
 
 _default_stats = None

@@ -63,6 +63,12 @@ HOME_COURT_POINTS = 1.5
 MARGIN_STD = 13.3
 FORM_SHRINK = 0.6
 B2B_POINTS = 1.0
+# Share of the full-game strength gap that comes from opponent-adjusted season ratings
+# instead of the raw last-10-games form. 2026-12-24 walk-forward backtest (375 games, tuned
+# on the older 225, judged on the newer 150): a 50/50 blend lowered the test log loss from
+# 0.6642 to 0.6546 and every top setting beat the live model, but the gain (-0.010 +/- 0.010)
+# is within noise. 0.5 is the cautious choice; nba_backtest.py re-measures it on demand.
+RATINGS_BLEND = 0.5
 TOTAL_STD = 18.0
 MIN_PLAUSIBLE_TOTAL = 190
 MAX_PLAUSIBLE_TOTAL = 270
@@ -150,8 +156,12 @@ def period_margin(home_form, away_form, key="full"):
     if home_diff is None or away_diff is None:
         return None
     cfg = PERIODS[key]
-    return cfg["fraction"] * (HOME_COURT_POINTS + _rest_points(home_form, away_form)) + cfg["shrink"] * (
-        home_diff - away_diff)
+    form_part = cfg["shrink"] * (home_diff - away_diff)
+    home_rating, away_rating = home_form.get("rating"), away_form.get("rating")
+    if key == "full" and home_rating is not None and away_rating is not None:
+        # Full game only: half last-10 form, half opponent-adjusted season rating (nba_ratings.py).
+        form_part = (1 - RATINGS_BLEND) * form_part + RATINGS_BLEND * (home_rating - away_rating)
+    return cfg["fraction"] * (HOME_COURT_POINTS + _rest_points(home_form, away_form)) + form_part
 
 
 def predict_margin(home_form, away_form):
@@ -413,7 +423,7 @@ def period_forecasts(home_form, away_form):
 def _inputs(form):
     """The few numbers behind a forecast that we keep so a miss can be explained later."""
     return {k: form.get(k) for k in ("win_pct", "avg_point_diff", "avg_points_scored",
-                                     "avg_points_allowed", "days_since_last_game")}
+                                     "avg_points_allowed", "days_since_last_game", "rating")}
 
 
 def build_prediction(game, home_form, away_form, market=None, periods_available=None):

@@ -753,3 +753,61 @@ def test_pause_removes_only_moneyline_tips(monkeypatch):
     strong, weak = form(diff=10), form(diff=-10)
     tips = nm.find_period_tips(GAME, strong, weak, "full", market(spread=spread_pair(-5.5)))
     assert [t["type"] for t in tips] == ["handicap"]
+
+
+# ---------------------------------------------------------------- opponent-adjusted ratings in the model
+
+def rated(diff, rating):
+    f = form(diff=diff)
+    f["rating"] = rating
+    return f
+
+
+def test_full_game_margin_blends_form_and_rating_half_and_half():
+    home, away = rated(10, 6.0), rated(-10, -6.0)
+    form_part = nm.FORM_SHRINK * 20          # 12.0 from last-10 form
+    rating_part = 12.0                       # 6 - (-6)
+    expected = nm.HOME_COURT_POINTS + (1 - nm.RATINGS_BLEND) * form_part + nm.RATINGS_BLEND * rating_part
+    assert nm.predict_margin(home, away) == pytest.approx(expected)
+    # a team whose rating says it is weaker than its last 10 games suggest is pulled back
+    fooled = rated(10, 1.0)
+    assert nm.predict_margin(fooled, away) < nm.predict_margin(home, away)
+
+
+def test_missing_rating_falls_back_to_plain_form():
+    home, away = rated(10, None), rated(-10, -6.0)
+    plain = nm.HOME_COURT_POINTS + nm.FORM_SHRINK * 20
+    assert nm.predict_margin(home, away) == pytest.approx(plain)
+    assert nm.predict_margin(form(diff=10), form(diff=-10)) == pytest.approx(plain)
+
+
+def test_ratings_do_not_touch_half_or_quarter_numbers():
+    with_rating = nm.period_margin(rated(10, 9.0), rated(-10, -9.0), "q1")
+    without = nm.period_margin(form(diff=10), form(diff=-10), "q1")
+    assert with_rating == pytest.approx(without)
+
+
+def test_rating_is_saved_with_each_prediction_inputs():
+    assert nm._inputs(rated(3, 2.5))["rating"] == 2.5
+    assert nm._inputs(form(diff=3))["rating"] is None
+
+
+def test_stats_attach_a_rating_to_team_form():
+    import datetime
+    import nba_stats_fetcher as nsf
+
+    def g(day, home, away, hs, as_):
+        d = datetime.date(2026, 11, 1) + datetime.timedelta(days=day)
+        return {"id": day * 10 + home, "date": d.isoformat(), "datetime": None, "home_team": {"id": home},
+                "visitor_team": {"id": away}, "home_score": hs, "away_score": as_, "home_q": None, "away_q": None,
+                "state": "final", "status": "post"}
+
+    games = []
+    for day in range(0, 20, 2):
+        games += [g(day, 1, 2, 120, 100), g(day + 1, 2, 1, 100, 118)]
+    stats = nsf.NbaStats(client=None, today=datetime.date(2026, 11, 25))
+    stats._history = games
+    top, bottom = stats.team_form(1), stats.team_form(2)
+    assert top["rating"] > 0 > bottom["rating"]
+    assert top["rating"] == pytest.approx(-bottom["rating"], abs=0.01)
+    assert stats.team_form(99) is None
