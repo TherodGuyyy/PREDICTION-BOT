@@ -72,6 +72,10 @@ def names_match(a, b):
         return False
     if a in b or b in a:
         return True
+    # Spacing differences ("Trail Blazers" vs "Trailblazers"): compare with the spaces
+    # removed. Equality only - containment would let "nets" match "hornets".
+    if a.replace(" ", "") == b.replace(" ", ""):
+        return True
     return a.split()[-1] == b.split()[-1]
 
 
@@ -251,7 +255,14 @@ def read_winner_market(event, period_id, home_name, away_name):
             best[side] = price
     if len(names) > 2 or not best:
         return None
-    return {"home_odds": best.get("home"), "away_odds": best.get("away")}
+    if len(best) < 2:
+        # Only one team's price could be matched to a side: almost certainly a team-name
+        # spelling difference. A lone price cannot be checked against the market, so
+        # skip the market (the ledger showed fake 25-35% "edges" from exactly this).
+        log.warning("nba_moneyline_one_side_only_skipped", extra={"ctx": {
+            "home": home_name, "away": away_name, "period_id": period_id, "names_in_feed": sorted(names)}})
+        return None
+    return {"home_odds": best["home"], "away_odds": best["away"]}
 
 
 def read_handicap_market(event, period_id, home_name, away_name):

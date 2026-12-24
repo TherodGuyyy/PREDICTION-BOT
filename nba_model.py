@@ -26,8 +26,8 @@ ONE ENGINE, EVERY PERIOD
     * the edge needed is bigger for halves/quarters (MIN_EDGE_SUBMARKET)
 
 NBA-SPECIFIC NUMBERS (the WNBA values in config.py would be wrong here):
-  HOME_COURT_POINTS 2.5   typical NBA home-court edge in points
-  MARGIN_STD        12.0  typical spread of NBA single-game margins
+  HOME_COURT_POINTS 1.5   NBA home-court edge in points (was 2.5; see TUNING below)
+  MARGIN_STD        13.3  spread of NBA single-game margins (was 12.0; see TUNING below)
   FORM_SHRINK       0.6   last-10-game point differential is noisy; only
                           ~60% of it is real team quality (0.4 for halves,
                           0.25 for quarters - they are noisier still)
@@ -37,9 +37,18 @@ NBA-SPECIFIC NUMBERS (the WNBA values in config.py would be wrong here):
   MARKET_BLEND      0.5   winner/handicap: half model, half market
   TOTAL_MARKET_WEIGHT 0.7 totals: 70% market line, 30% our own number
 
-These are reasoned starting values, not tuned on results. The prediction
-ledger (a later build step) exists precisely so they can be checked against
-real outcomes and changed with evidence.
+These started as reasoned values. TUNING (2026-12-24, 211 graded games in
+nba_ledger.json, 17 Nov - 22 Dec): the model was overconfident (stated 65%,
+won 57.8%). Two causes were found and fixed:
+  * real single-game margin error had a spread of 13.1-13.5 points (both the
+    older and the newer half of the sample), not 12.0, so every win chance
+    was stretched too far from 50%;
+  * the average home margin in the sample was only +0.9, so a 2.5 point
+    home bonus overrated the home team (the model picked home 69% of the time).
+Backtest, tuned on the older 126 games and judged on the newer 85 (win-chance
+Brier score, lower is better, coin flip = 0.25): 0.2306 -> 0.2268.
+FORM_SHRINK and B2B_POINTS were left alone: lowering them did not help on the
+newer games, and the back-to-back sample is still too small (22 games).
 """
 
 import math
@@ -50,8 +59,8 @@ from config import MIN_EDGE, MIN_EDGE_SUBMARKET, MIN_ODDS
 
 _NORMAL = NormalDist()
 
-HOME_COURT_POINTS = 2.5
-MARGIN_STD = 12.0
+HOME_COURT_POINTS = 1.5
+MARGIN_STD = 13.3
 FORM_SHRINK = 0.6
 B2B_POINTS = 1.0
 TOTAL_STD = 18.0
@@ -339,9 +348,13 @@ def find_period_tips(game, home_form, away_form, key, market):
     view = period_view(home_form, away_form, key, market)
     if view is None:
         return []
+    # Winner and handicap tips only when the market could be read well enough to blend
+    # with our number (both sides priced). Our number alone against a lone price gave
+    # fake 25-35% "edges" in the ledger (Portland games, 2026-11 and 2026-12).
+    market_checked = view["market_p_home"] is not None
     tips = [
-        _best(_winner_candidates(game, view, market.get("moneyline") or {}, key)),
-        _best(_handicap_candidates(game, view, market.get("spread") or [], key)),
+        _best(_winner_candidates(game, view, market.get("moneyline") or {}, key)) if market_checked else None,
+        _best(_handicap_candidates(game, view, market.get("spread") or [], key)) if market_checked else None,
         _best(_totals_candidates(game, view, market.get("totals") or [], key)),
     ]
     return [t for t in tips if t]

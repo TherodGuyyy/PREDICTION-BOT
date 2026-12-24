@@ -285,6 +285,25 @@ def test_names_match_handles_la_vs_los_angeles_and_rejects_neighbours():
     assert not nof.names_match("", "Boston Celtics")
 
 
+def test_names_match_ignores_spacing_but_never_matches_nickname_look_alikes():
+    # regression 2026-12-24: Portland games had only one side's odds read
+    assert nof.names_match("Portland Trail Blazers", "Portland Trailblazers")
+    assert not nof.names_match("Charlotte Hornets", "Brooklyn Nets")
+
+
+def test_one_sided_moneyline_is_skipped_not_half_used(caplog):
+    event = {"markets": [market_block(1, 0, [
+        ("Portland Trail Blazers", [price_line(None, -140)]),     # feed spells the team differently
+        ("Charlotte Hornets", [price_line(None, 130)])])]}
+    assert nof.read_winner_market(event, 0, "Charlotte Hornets", "Totally Different Name") is None
+
+
+def test_no_winner_or_handicap_tip_without_a_market_to_check_against():
+    strong, weak = form(diff=10), form(diff=-10)
+    lone_price = market(ml={"home_odds": 2.7, "away_odds": None})
+    assert nm.find_period_tips(GAME, strong, weak, "full", lone_price) == []
+
+
 def test_sport_lookup_needs_exact_nba_not_wnba(monkeypatch):
     monkeypatch.setattr(nof, "_nba_sport_id", None)
     monkeypatch.setattr(rc, "_get_all_sports", lambda: [{"id": 8, "name": "WNBA"}, {"id": 4, "name": "NBA"}])
@@ -362,19 +381,20 @@ def test_period_points_and_shares():
 
 def test_equal_teams_get_home_court_scaled_by_period():
     assert nm.predict_margin(form(), form()) == nm.HOME_COURT_POINTS
-    assert nm.period_margin(qform(), qform(), "h1") == pytest.approx(1.25)
-    assert nm.period_margin(qform(), qform(), "q1") == pytest.approx(0.625)
-    assert nm.margin_to_home_win_prob(nm.HOME_COURT_POINTS) == pytest.approx(0.583, abs=0.005)
+    assert nm.period_margin(qform(), qform(), "h1") == pytest.approx(nm.HOME_COURT_POINTS * 0.5)
+    assert nm.period_margin(qform(), qform(), "q1") == pytest.approx(nm.HOME_COURT_POINTS * 0.25)
+    assert nm.margin_to_home_win_prob(nm.HOME_COURT_POINTS) == pytest.approx(0.545, abs=0.005)
 
 
 def test_shorter_periods_trust_form_less_and_have_smaller_spread():
     home = form(diff=10, q_scored=[30, 30, 30, 30], q_allowed=[27.5] * 4)   # +2.5 per quarter
     away = qform()
-    assert nm.predict_margin(home, away) == pytest.approx(2.5 + 0.6 * 10)
-    assert nm.period_margin(home, away, "q1") == pytest.approx(0.625 + 0.25 * 2.5)
-    assert nm.period_margin(home, away, "h1") == pytest.approx(1.25 + 0.4 * 5)
-    assert nm.period_sigmas("q1") == (pytest.approx(6.0), pytest.approx(9.0))
-    assert nm.period_sigmas("full") == (12.0, 18.0)
+    hc = nm.HOME_COURT_POINTS
+    assert nm.predict_margin(home, away) == pytest.approx(hc + 0.6 * 10)
+    assert nm.period_margin(home, away, "q1") == pytest.approx(hc * 0.25 + 0.25 * 2.5)
+    assert nm.period_margin(home, away, "h1") == pytest.approx(hc * 0.5 + 0.4 * 5)
+    assert nm.period_sigmas("q1") == (pytest.approx(nm.MARGIN_STD / 2), pytest.approx(9.0))
+    assert nm.period_sigmas("full") == (nm.MARGIN_STD, 18.0)
 
 
 def test_period_view_needs_quarter_data_for_halves_and_quarters():
@@ -383,7 +403,7 @@ def test_period_view_needs_quarter_data_for_halves_and_quarters():
 
 
 def test_form_gap_is_shrunk_not_taken_at_face_value():
-    assert nm.predict_margin(form(diff=10), form(diff=0)) == pytest.approx(2.5 + 0.6 * 10)
+    assert nm.predict_margin(form(diff=10), form(diff=0)) == pytest.approx(nm.HOME_COURT_POINTS + 0.6 * 10)
 
 
 def test_back_to_back_rules():
@@ -451,11 +471,13 @@ def test_totals_tip_needs_a_big_disagreement_with_market():
 
 def test_handicap_tip_when_we_expect_a_bigger_win_than_the_line():
     strong, weak = form(diff=10), form(diff=-10)
-    tips = nm.find_period_tips(GAME, strong, weak, "full", market(spread=spread_pair(-6.5)))
+    # (line -5.5: after the 2026-12-24 recalibration the model is less sure of itself,
+    # so the gap to the market must be a little larger than it used to be)
+    tips = nm.find_period_tips(GAME, strong, weak, "full", market(spread=spread_pair(-5.5)))
     handicaps = [t for t in tips if t["type"] == "handicap"]
     assert len(handicaps) == 1
     tip = handicaps[0]
-    assert tip["side"] == "home" and tip["line"] == -6.5 and tip["team"] == "Home Hawks"
+    assert tip["side"] == "home" and tip["line"] == -5.5 and tip["team"] == "Home Hawks"
     assert tip["our_estimated_prob"] >= 0.6 and tip["edge"] >= 0.03
 
 
@@ -478,7 +500,7 @@ def test_half_total_tip_and_its_stricter_edge_rule():
 def test_quarter_winner_tip_uses_quarter_numbers():
     home = form(diff=10, q_scored=[33] * 4, q_allowed=[23] * 4)
     away = form(diff=-10, q_scored=[23] * 4, q_allowed=[33] * 4)
-    tips = nm.find_period_tips(GAME, home, away, "q1", market(ml={"home_odds": 1.55, "away_odds": 2.5}))
+    tips = nm.find_period_tips(GAME, home, away, "q1", market(ml={"home_odds": 1.55, "away_odds": 2.8}))
     assert tips and tips[0]["type"] == "moneyline" and tips[0]["period"] == "q1"
     assert tips[0]["edge"] >= MIN_EDGE_SUBMARKET
 
