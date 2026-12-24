@@ -1,0 +1,50 @@
+name: NBA Backtest
+
+# Replays the whole season game by game (no peeking at the future) and compares
+# the live "last 10 games" model with opponent-adjusted team ratings.
+# Runs when the backtest code changes (so pushing it is enough) or by hand.
+# Saves its findings to nba_backtest_report.json and commits that file back.
+on:
+  push:
+    paths:
+      - "nba_backtest.py"
+      - "nba_ratings.py"
+      - ".github/workflows/nba-backtest.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # needed to commit the report back
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the tests first
+        run: pip install pytest && python -m pytest -q test_nba_ratings.py test_nba_backtest.py
+
+      - name: Run the backtest
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python nba_backtest.py
+
+      - name: Commit the report
+        run: |
+          git config user.name "nba-backtest"
+          git config user.email "actions@users.noreply.github.com"
+          git add nba_backtest_report.json
+          git diff --cached --quiet || git commit -m "NBA backtest report [skip ci]"
+          git pull --rebase || true
+          git push || true
