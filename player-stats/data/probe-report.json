@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T02:25:20.902Z",
+  "generatedAt": "2026-12-24T09:25:47.743Z",
   "results": [
     {
       "name": "nba_cdn_schedule_browser_headers",
@@ -66,7 +66,7 @@
               "array(1) of": "object"
             },
             "links": {
-              "array(4) of": "object"
+              "array(5) of": "object"
             },
             "status": {
               "clock": "number",
@@ -79,14 +79,8 @@
         "provider": {
           "id": "string",
           "name": "string",
-          "priority": "number",
-          "logos": {
-            "array(2) of": {
-              "href": "string",
-              "rel": "array(1)"
-            }
-          },
-          "displayName": "string"
+          "displayName": "string",
+          "priority": "number"
         }
       }
     },
@@ -610,7 +604,7 @@
                 }
               },
               "categories": {
-                "array(4) of": {
+                "array(5) of": {
                   "id": "number",
                   "type": "string",
                   "guid": "string",
@@ -619,6 +613,7 @@
                   "topicId": "number"
                 }
               },
+              "byline": "string",
               "links": {
                 "api": {
                   "self": {
@@ -641,48 +636,269 @@
             }
           }
         },
-        "plays": {
-          "array(465) of": {
-            "id": "string",
-            "sequenceNumber": "string",
-            "type": {
-              "id": "string",
-              "text": "string"
-            },
-            "text": "string",
-            "awayScore": "number",
-            "homeScore": "number",
-            "period": {
-              "number": "number",
-              "displayValue": "string"
-            },
-            "clock": {
-              "displayValue": "string"
-            },
-            "scoringPlay": "boolean",
-            "scoreValue": "number",
-            "team": {
-              "id": "string"
-            },
-            "participants": {
-              "array(3) of": {
-                "athlete": {
-                  "id": "string"
+        "article": {
+          "id": "number",
+          "nowId": "string",
+          "contentKey": "string",
+          "dataSourceIdentifier": "string",
+          "publishedkey": "string",
+          "type": "string",
+          "gameId": "string",
+          "headline": "string",
+          "description": "string",
+          "linkText": "string",
+          "categorized": "string",
+          "originallyPosted": "string",
+          "lastModified": "string",
+          "published": "string",
+          "section": "string",
+          "source": "string",
+          "images": {
+            "array(1) of": {
+              "type": "string",
+              "name": "string",
+              "caption": "string",
+              "height": "number",
+              "width": "number",
+              "url": "string"
+            }
+          },
+          "video": {
+            "array(1) of": {
+              "id": "number",
+              "dataSourceIdentifier": "string",
+              "cerebroId": "string",
+              "pccId": "string",
+              "source": "string",
+              "headline": "string",
+              "shortHeadline": "string",
+              "caption": "string",
+              "title": "string",
+              "description": "string",
+              "shortDescription": "string",
+              "lastModified": "string",
+              "originalPublishDate": "string",
+              "premium": "boolean",
+              "syndicatable": "boolean",
+              "duration": "number",
+              "videoRatio": "string",
+              "timeRestrictions": {
+                "embargoDate": "string",
+                "expirationDate": "string"
+              },
+              "deviceRestrictions": {
+                "devices": {
+                  "array(5) of": "string"
+                },
+                "type": "string"
+              },
+              "geoRestrictions": {
+                "countries": {
+                  "array(104) of": "string"
+                },
+                "type": "string"
+              },
+              "gameId": "number",
+              "plays": {
+                "array(1) of": {
+                  "id": "number"
+                }
+              },
+              "thumbnail": "string",
+              "images": {
+                "array(1) of": {
+                  "name": "string",
+                  "caption": "string",
+                  "alt": "string",
+                  "credit": "string",
+                  "height": "number",
+                  "width": "number",
+                  "url": "string"
+                }
+              },
+              "posterImages": {
+                "default": {
+                  "href": "string",
+                  "width": "number",
+                  "height": "number"
+                },
+                "firstFrame": {
+                  "href": "string"
+                },
+                "full": {
+                  "href": "string"
+                },
+                "square": {
+                  "href": "string"
+                },
+                "vertical": {
+                  "href": "string"
+                },
+                "verticalFirstFrame": {
+                  "href": "string"
+                },
+                "wide": {
+                  "href": "string"
+                }
+              },
+              "links": {
+                "api": {
+                  "artwork": {
+                    "href": "string"
+                  },
+                  "self": {
+                    "href": "string"
+                  }
+                },
+                "mobile": {
+                  "href": "string",
+                  "alert": {
+                    "href": "string"
+                  },
+                  "progressiveDownload": {
+                    "href": "string"
+                  },
+                  "source": {
+                    "href": "string"
+                  },
+                  "streaming": {
+                    "href": "string"
+                  }
+                },
+                "source": {
+                  "href": "string",
+                  "HD": {
+                    "href": "string"
+                  },
+                  "HLS": {
+                    "href": "string",
+                    "9x16": "object",
+                    "HD": "object",
+                    "cmaf": "object",
+                    "cmb": "object",
+                    "shield": "object"
+                  },
+                  "flash": {
+                    "href": "string"
+                  },
+                  "full": {
+                    "href": "string"
+                  },
+                  "mezzanine": {
+                    "href": "string"
+                  }
+                },
+                "sportscenter": {
+                  "href": "string"
+                },
+                "web": {
+                  "href": "string",
+                  "self": {
+                    "href": "string",
+                    "dsi": "object"
+                  },
+                  "short": {
+                    "href": "string"
+                  }
+                }
+              },
+              "categories": {
+                "array(9) of": {
+                  "id": "number",
+                  "type": "string",
+                  "uid": "string",
+                  "guid": "string",
+                  "description": "string",
+                  "sportId": "number",
+                  "teamId": "number",
+                  "team": {
+                    "id": "number",
+                    "description": "string",
+                    "abbreviation": "string",
+                    "shortDisplayName": "string",
+                    "links": "object"
+                  }
+                }
+              },
+              "ad": {
+                "bundle": "string",
+                "sport": "string"
+              },
+              "contributingPartner": "string",
+              "contributingSystem": "string",
+              "tracking": {
+                "coverageType": "string",
+                "leagueName": "string",
+                "program": "string",
+                "sportName": "string",
+                "trackingId": "string",
+                "trackingName": "string"
+              }
+            }
+          },
+          "categories": {
+            "array(4) of": {
+              "id": "number",
+              "type": "string",
+              "uid": "string",
+              "guid": "string",
+              "description": "string",
+              "sportId": "number",
+              "leagueId": "number",
+              "league": {
+                "id": "number",
+                "description": "string",
+                "abbreviation": "string",
+                "links": {
+                  "mobile": {
+                    "leagues": "object"
+                  },
+                  "web": {
+                    "leagues": "object"
+                  }
                 }
               }
+            }
+          },
+          "keywords": {
+            "array(4) of": "string"
+          },
+          "story": "string",
+          "allowComments": "boolean",
+          "allowContentReactions": "boolean",
+          "allowSearch": "boolean",
+          "isLiveBlog": "boolean",
+          "links": {
+            "api": {
+              "news": {
+                "href": "string"
+              },
+              "self": {
+                "href": "string"
+              }
             },
-            "wallclock": "string",
-            "shootingPlay": "boolean",
-            "coordinate": {
-              "x": "number",
-              "y": "number"
+            "app": {
+              "sportscenter": {
+                "href": "string"
+              }
             },
-            "pointsAttempted": "number",
-            "shortDescription": "string"
-          }
+            "mobile": {
+              "href": "string"
+            },
+            "web": {
+              "href": "string"
+            }
+          },
+          "metrics": {
+            "array(7) of": {
+              "count": "number",
+              "type": "string"
+            }
+          },
+          "premium": "boolean"
         },
         "videos": {
-          "array(2) of": {
+          "array(4) of": {
             "id": "number",
             "cerebroId": "string",
             "source": "string",
@@ -794,6 +1010,46 @@
             }
           }
         },
+        "plays": {
+          "array(465) of": {
+            "id": "string",
+            "sequenceNumber": "string",
+            "type": {
+              "id": "string",
+              "text": "string"
+            },
+            "text": "string",
+            "awayScore": "number",
+            "homeScore": "number",
+            "period": {
+              "number": "number",
+              "displayValue": "string"
+            },
+            "clock": {
+              "displayValue": "string"
+            },
+            "scoringPlay": "boolean",
+            "scoreValue": "number",
+            "team": {
+              "id": "string"
+            },
+            "participants": {
+              "array(3) of": {
+                "athlete": {
+                  "id": "string"
+                }
+              }
+            },
+            "wallclock": "string",
+            "shootingPlay": "boolean",
+            "coordinate": {
+              "x": "number",
+              "y": "number"
+            },
+            "pointsAttempted": "number",
+            "shortDescription": "string"
+          }
+        },
         "header": {
           "id": "string",
           "uid": "string",
@@ -901,7 +1157,7 @@
             }
           },
           "links": {
-            "array(5) of": {
+            "array(6) of": {
               "rel": {
                 "array(3) of": "string"
               },
@@ -940,13 +1196,6 @@
           }
         },
         "wallclockAvailable": "boolean",
-        "winprobability": {
-          "array(465) of": {
-            "homeWinPercentage": "number",
-            "tiePercentage": "number",
-            "playId": "string"
-          }
-        },
         "meta": {
           "gp_topic": "string",
           "gameSwitcherEnabled": "boolean",
@@ -956,6 +1205,13 @@
           "lastPlayWallClock": "string",
           "gameState": "string",
           "syncUrl": "string"
+        },
+        "winprobability": {
+          "array(465) of": {
+            "homeWinPercentage": "number",
+            "tiePercentage": "number",
+            "playId": "string"
+          }
         },
         "standings": {
           "fullViewLink": {
@@ -1001,7 +1257,7 @@
           "displayName": "string"
         },
         "injuries": {
-          "array(28) of": {
+          "array(29) of": {
             "id": "string",
             "displayName": "string",
             "injuries": {
@@ -1019,6 +1275,82 @@
             }
           }
         }
+      },
+      "sample": {
+        "statuses": [
+          "Day-To-Day",
+          "Out"
+        ],
+        "types": [
+          "{\"id\":\"4\",\"name\":\"INJURY_STATUS_OUT\",\"description\":\"out\",\"abbreviation\":\"O\"}",
+          "{\"id\":\"6\",\"name\":\"INJURY_STATUS_DAYTODAY\",\"description\":\"day-to-day\",\"abbreviation\":\"DD\"}"
+        ],
+        "detailKeys": [
+          "detail",
+          "fantasyStatus",
+          "location",
+          "returnDate",
+          "side",
+          "type"
+        ],
+        "teamKeys": [
+          "id",
+          "displayName",
+          "injuries"
+        ],
+        "athleteShape": {
+          "firstName": "string",
+          "lastName": "string",
+          "displayName": "string",
+          "shortName": "string",
+          "links": {
+            "array(13) of": {
+              "language": "string",
+              "rel": "array(3)",
+              "href": "string",
+              "text": "string",
+              "shortText": "string",
+              "isExternal": "boolean",
+              "isPremium": "boolean"
+            }
+          },
+          "headshot": {
+            "href": "string",
+            "alt": "string"
+          },
+          "position": {
+            "id": "string",
+            "name": "string",
+            "displayName": "string",
+            "abbreviation": "string",
+            "leaf": "boolean"
+          },
+          "team": {
+            "id": "string",
+            "uid": "string",
+            "slug": "string",
+            "name": "string",
+            "abbreviation": "string",
+            "displayName": "string",
+            "logos": {
+              "array(16) of": "object"
+            },
+            "links": {
+              "array(14) of": "object"
+            }
+          },
+          "notes": {
+            "items": {
+              "array(1) of": "object"
+            }
+          },
+          "status": {
+            "id": "string",
+            "name": "string",
+            "type": "string",
+            "abbreviation": "string"
+          }
+        }
       }
     },
     {
@@ -1031,13 +1363,7 @@
             "displayName": "string",
             "name": "string",
             "value": "string",
-            "options": {
-              "array(1) of": {
-                "value": "string",
-                "displayValue": "string",
-                "shortDisplayName": "string"
-              }
-            }
+            "options": "array(1)"
           }
         },
         "labels": {
@@ -1052,17 +1378,7 @@
         "events": {
           "401898719": {
             "id": "string",
-            "links": {
-              "array(15) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(15)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1071,44 +1387,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401908941": {
             "id": "string",
-            "links": {
-              "array(15) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(15)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1117,44 +1404,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909094": {
             "id": "string",
-            "links": {
-              "array(16) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(16)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1163,44 +1421,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909286": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1209,45 +1438,16 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
             "eventNote": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909312": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1256,45 +1456,16 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
             "eventNote": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909316": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1303,45 +1474,16 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
             "eventNote": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909334": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1350,45 +1492,16 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
             "eventNote": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909859": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1397,44 +1510,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909876": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1443,44 +1527,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909889": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1489,44 +1544,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909918": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1535,44 +1561,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909931": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1581,44 +1578,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909938": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1627,45 +1595,16 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
             "eventNote": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909957": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1674,44 +1613,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909970": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1720,44 +1630,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401909980": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1766,44 +1647,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910001": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1812,44 +1664,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910015": {
             "id": "string",
-            "links": {
-              "array(16) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(16)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1858,44 +1681,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910032": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1904,44 +1698,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910057": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1950,44 +1715,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910062": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -1996,44 +1732,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910077": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2042,44 +1749,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910096": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2088,44 +1766,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910116": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2134,44 +1783,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910132": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2180,44 +1800,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910148": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2226,44 +1817,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401910168": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2272,44 +1834,32 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
+          },
+          "401910184": {
+            "id": "string",
+            "links": "array(13)",
+            "atVs": "string",
+            "gameDate": "string",
+            "score": "string",
+            "homeTeamId": "string",
+            "awayTeamId": "string",
+            "homeTeamScore": "string",
+            "awayTeamScore": "string",
+            "gameResult": "string",
+            "opponent": "object",
+            "leagueName": "string",
+            "leagueAbbreviation": "string",
+            "leagueShortName": "string",
+            "team": "object"
           },
           "401914127": {
             "id": "string",
-            "links": {
-              "array(13) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(13)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2318,44 +1868,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401914128": {
             "id": "string",
-            "links": {
-              "array(13) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(13)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2364,44 +1885,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401918011": {
             "id": "string",
-            "links": {
-              "array(13) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(13)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2410,44 +1902,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401937102": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2456,44 +1919,15 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           },
           "401937114": {
             "id": "string",
-            "links": {
-              "array(14) of": {
-                "language": "string",
-                "rel": "array(3)",
-                "href": "string",
-                "text": "string",
-                "shortText": "string",
-                "isExternal": "boolean",
-                "isPremium": "boolean"
-              }
-            },
+            "links": "array(14)",
             "atVs": "string",
             "gameDate": "string",
             "score": "string",
@@ -2502,51 +1936,19 @@
             "homeTeamScore": "string",
             "awayTeamScore": "string",
             "gameResult": "string",
-            "opponent": {
-              "id": "string",
-              "uid": "string",
-              "displayName": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "logoDark": "string"
-            },
+            "opponent": "object",
             "leagueName": "string",
             "leagueAbbreviation": "string",
             "leagueShortName": "string",
-            "team": {
-              "id": "string",
-              "uid": "string",
-              "abbreviation": "string",
-              "links": {
-                "array(14) of": "object"
-              },
-              "logo": "string",
-              "isAllStar": "boolean"
-            }
+            "team": "object"
           }
         },
         "seasonTypes": {
           "array(2) of": {
             "displayName": "string",
             "displayTeam": "string",
-            "categories": {
-              "array(3) of": {
-                "displayName": "string",
-                "type": "string",
-                "splitType": "string",
-                "events": "array(8)",
-                "totals": "array(14)"
-              }
-            },
-            "summary": {
-              "displayName": "string",
-              "stats": {
-                "array(2) of": "object"
-              }
-            }
+            "categories": "array(3)",
+            "summary": "object"
           }
         },
         "glossary": {
@@ -2555,6 +1957,88 @@
             "displayName": "string"
           }
         }
+      },
+      "sample": {
+        "topLevelKeys": [
+          "filters",
+          "labels",
+          "names",
+          "displayNames",
+          "events",
+          "seasonTypes",
+          "glossary"
+        ],
+        "labels": [
+          "MIN",
+          "FG",
+          "FG%",
+          "3PT",
+          "3P%",
+          "FT",
+          "FT%",
+          "REB",
+          "AST",
+          "BLK",
+          "STL",
+          "PF",
+          "TO",
+          "PTS"
+        ],
+        "names": [
+          "minutes",
+          "fieldGoalsMade-fieldGoalsAttempted",
+          "fieldGoalPct",
+          "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+          "threePointPct",
+          "freeThrowsMade-freeThrowsAttempted",
+          "freeThrowPct",
+          "totalRebounds",
+          "assists",
+          "blocks",
+          "steals",
+          "fouls",
+          "turnovers",
+          "points"
+        ],
+        "seasonTypesFirst": {
+          "displayName": "string",
+          "displayTeam": "string",
+          "categories": {
+            "array(3) of": {
+              "displayName": "string",
+              "type": "string",
+              "splitType": "string",
+              "events": {
+                "array(9) of": {
+                  "eventId": "string",
+                  "stats": "array(14)"
+                }
+              },
+              "totals": {
+                "array(14) of": "string"
+              }
+            }
+          },
+          "summary": {
+            "displayName": "string",
+            "stats": {
+              "array(2) of": {
+                "displayName": "string",
+                "stats": {
+                  "array(14) of": "string"
+                },
+                "type": "string"
+              }
+            }
+          }
+        },
+        "firstCategoryKeys": [
+          "displayName",
+          "type",
+          "splitType",
+          "events",
+          "totals"
+        ]
       }
     },
     {
