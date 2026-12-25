@@ -94,10 +94,13 @@ def run_nba(today, deps=None):
             elif set(markets) != {"full"} and not home_form.get("q_scored"):
                 log.info("nba_no_quarter_data_for_period_markets", extra={"ctx": {"matchup": matchup}})
 
-            prediction = build_prediction(game, home_form, away_form, markets.get("full"),
-                                          periods_available=list(markets))
             injuries = (injury_report.game_view(home["full_name"], away["full_name"])
                         if injury_report else {"checked": False, "home": [], "away": [], "stand_down": []})
+            # points per game of missing regulars, valued by the archive study (INJURY_POINTS_PER_PPG)
+            home_form = {**home_form, "absent_ppg": injuries.get("home_load", 0.0)}
+            away_form = {**away_form, "absent_ppg": injuries.get("away_load", 0.0)}
+            prediction = build_prediction(game, home_form, away_form, markets.get("full"),
+                                          periods_available=list(markets))
             prediction.setdefault("inputs", {})["injuries"] = injuries   # saved in the ledger for later study
             predictions.append(prediction)
             log.info("nba_prediction", extra={"ctx": prediction})

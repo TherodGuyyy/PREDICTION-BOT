@@ -51,7 +51,9 @@ FORM_SHRINK and B2B_POINTS were left alone: lowering them did not help on the
 newer games, and the back-to-back sample is still too small (22 games).
 """
 
+import json
 import math
+import os
 from statistics import NormalDist
 
 from analysis import _find_totals_candidates, _prob_is_plausible, implied_probability, passes_accuracy_bar
@@ -69,7 +71,14 @@ B2B_POINTS = 1.0
 # 0.6642 to 0.6546 and every top setting beat the live model, but the gain (-0.010 +/- 0.010)
 # is within noise. 0.5 is the cautious choice; nba_backtest.py re-measures it on demand.
 RATINGS_BLEND = 0.5
-TOTAL_STD = 18.0
+# Archive study (1,600+ games, two seasons, nba_research.py): every point per game scored by a
+# team's absent regular rotation players costs that team about 0.13 points of margin
+# (standard error 0.016; same in both seasons and both halves). We use 0.12, a touch lower,
+# because live we read the injury REPORT, which is a little noisier than the box score.
+INJURY_POINTS_PER_PPG = 0.12
+# 2,300-game archive study: the model's own total misses by ~19-22 points (overtime included),
+# so 18 made totals tips overconfident. 20 is deliberately a little wide.
+TOTAL_STD = 20.0
 MIN_PLAUSIBLE_TOTAL = 190
 MAX_PLAUSIBLE_TOTAL = 270
 MAX_PLAUSIBLE_HANDICAP = 25.0   # full-game handicap lines beyond this are not real NBA lines
@@ -98,6 +107,38 @@ PERIODS = {
     "q3": {"label": "3rd quarter", "fraction": 0.25, "quarters": (2,), "period_id": 5, "shrink": 0.25},
     "q4": {"label": "4th quarter", "fraction": 0.25, "quarters": (3,), "period_id": 6, "shrink": 0.25},
 }
+
+
+CALIBRATION_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nba_calibration.json")
+
+
+def load_calibration(path=CALIBRATION_PATH):
+    """
+    (a, b) for p' = sigmoid(a*logit(p) + b), or None. Written daily by nba_research.py, and
+    "applied" is true only when the held-out test proved the correction helps. Any problem
+    reading the file means no correction (the plain model), never a crash.
+    """
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+        if data.get("applied") is True and 0.6 <= float(data["a"]) <= 1.4 and abs(float(data["b"])) <= 0.3:
+            return float(data["a"]), float(data["b"])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
+_CALIBRATION = load_calibration()
+
+
+def calibrate(p, key="full", calibration=None):
+    """Applies the learned correction to a FULL-GAME win probability; other periods are untouched."""
+    calibration = _CALIBRATION if calibration is None else calibration
+    if key != "full" or not calibration:
+        return p
+    a, b = calibration
+    p = min(max(p, 1e-4), 1 - 1e-4)
+    return 1 / (1 + math.exp(-(a * math.log(p / (1 - p)) + b)))
 
 
 def _normal_cdf(x, mean, std):
@@ -165,7 +206,8 @@ def period_margin(home_form, away_form, key="full"):
     if key == "full" and home_rating is not None and away_rating is not None:
         # Full game only: half last-10 form, half opponent-adjusted season rating (nba_ratings.py).
         form_part = (1 - RATINGS_BLEND) * form_part + RATINGS_BLEND * (home_rating - away_rating)
-    return cfg["fraction"] * (HOME_COURT_POINTS + _rest_points(home_form, away_form)) + form_part
+    injury_part = INJURY_POINTS_PER_PPG * (away_form.get("absent_ppg", 0.0) - home_form.get("absent_ppg", 0.0))
+    return cfg["fraction"] * (HOME_COURT_POINTS + _rest_points(home_form, away_form) + injury_part) + form_part
 
 
 def predict_margin(home_form, away_form):
@@ -264,7 +306,7 @@ def period_view(home_form, away_form, key="full", market=None):
     if margin is None or own_total is None:
         return None
     margin_std, total_std = period_sigmas(key)
-    model_p = margin_to_home_win_prob(margin, margin_std)
+    model_p = calibrate(margin_to_home_win_prob(margin, margin_std), key)
 
     ml = market.get("moneyline") or {}
     market_p = devig_home_prob(ml.get("home_odds"), ml.get("away_odds"))
@@ -427,7 +469,7 @@ def period_forecasts(home_form, away_form):
 def _inputs(form):
     """The few numbers behind a forecast that we keep so a miss can be explained later."""
     return {k: form.get(k) for k in ("win_pct", "avg_point_diff", "avg_points_scored",
-                                     "avg_points_allowed", "days_since_last_game", "rating")}
+                                     "avg_points_allowed", "days_since_last_game", "rating", "absent_ppg")}
 
 
 def build_prediction(game, home_form, away_form, market=None, periods_available=None):

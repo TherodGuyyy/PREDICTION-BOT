@@ -52,6 +52,10 @@ TIMEOUT_SECONDS = 20
 MAX_ATTEMPTS = 4
 BASE_DELAY_SECONDS = 1.0
 PAUSE_BETWEEN_CALLS = 0.3
+LOAD_MIN_MINUTES = 18.0       # "regular" rotation player (same definition as nba_research.py)
+LOAD_MIN_GAMES = 5
+LOAD_RECENT_DAYS = 21         # played within ~10 team games ago; longer-gone players are already in form/ratings
+DAY_TO_DAY_WEIGHT = 0.5       # a day-to-day player is about as likely to play as not
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
 STATUS_WORDS = {"out": "out", "day-to-day": "day_to_day"}
@@ -187,6 +191,25 @@ def is_key_absence(entry, importance, today):
     return False
 
 
+def absence_load(entries, today):
+    """
+    Points per game of the regular rotation players who are (probably) missing: his points per
+    game if "Out", half of it if "Day-To-Day". Players gone for weeks are not counted (their loss
+    is already in the team's recent results). This is the number the margin model uses.
+    """
+    load = 0.0
+    for entry in entries:
+        importance = entry.get("importance")
+        if not importance or importance["games"] < LOAD_MIN_GAMES or importance["mpg"] < LOAD_MIN_MINUTES:
+            continue
+        days_away = (today - datetime.date.fromisoformat(importance["last_played"])).days
+        if days_away > LOAD_RECENT_DAYS:
+            continue
+        weight = 1.0 if entry["status"] == "out" else DAY_TO_DAY_WEIGHT if entry["status"] == "day_to_day" else 0.0
+        load += weight * importance["ppg"]
+    return round(load, 1)
+
+
 # ---------------------------------------------------------------- the report
 
 class InjuryReport:
@@ -209,7 +232,9 @@ class InjuryReport:
                     for e in entries]
 
         view = {"checked": True, "home": compact(self.for_team(home_name)),
-                "away": compact(self.for_team(away_name)), "stand_down": []}
+                "away": compact(self.for_team(away_name)), "stand_down": [],
+                "home_load": absence_load(self.for_team(home_name), self.today),
+                "away_load": absence_load(self.for_team(away_name), self.today)}
         for side, team in (("home", home_name), ("away", away_name)):
             for player in view[side]:
                 if player["key"]:

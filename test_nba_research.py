@@ -91,3 +91,21 @@ def test_seasons_do_not_leak_into_each_other():
 def test_too_little_data_is_a_clear_error():
     with pytest.raises(nr.ResearchError):
         nr.run_research(make_league(teams=4, games_per_team=8))
+
+
+def test_short_quarter_lists_are_ignored_not_fatal():
+    games = make_league()
+    for g in games[:50]:
+        g["home_q"], g["away_q"] = [20, 20], [20]   # as an older archive row might hold
+    assert nr.run_research(games)["games_used"] > 100
+
+
+def test_calibration_verdict_file_is_written_and_off_when_not_proven(tmp_path):
+    report = nr.run_research(make_league())
+    report["generated_at"] = "2026-12-25T00:00:00+00:00"
+    path = tmp_path / "cal.json"
+    nr.write_calibration(report, str(path))
+    import json
+    saved = json.loads(path.read_text())
+    assert saved["applied"] is report["calibration"]["apply_to_live_model"]
+    assert saved["games_used"] == report["games_used"]

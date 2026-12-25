@@ -34,6 +34,7 @@ from structured_logging import get_logger
 log = get_logger("nba_research")
 
 REPORT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nba_research_report.json")
+CALIBRATION_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nba_calibration.json")
 TRAIN_FRACTION = 0.6
 NORMAL = NormalDist()
 PROB_FLOOR = 1e-4
@@ -139,12 +140,18 @@ def odrating_total(fit, home_id, away_id, home_form, away_form):
 
 # ---------------------------------------------------------------- building samples
 
+def _quarters_or_none(values):
+    """The model needs exactly the four regulation quarters or nothing (older archive rows may be short)."""
+    return values[:4] if values and len(values) >= 4 and all(v is not None for v in values[:4]) else None
+
+
 def build_rows(games):
     """One row per game with everything known BEFORE it. Same-season history only."""
     by_season = {}
     for g in games:
         if g.get("kind") == "preseason" or g.get("home_score") is None:
             continue
+        g = {**g, "home_q": _quarters_or_none(g.get("home_q")), "away_q": _quarters_or_none(g.get("away_q"))}
         by_season.setdefault(g.get("season") or "unknown", []).append(g)
     rows = []
     for season in sorted(by_season):
@@ -328,12 +335,29 @@ def run_research(games):
         "platt_a": a, "platt_b": b, "a_below_1_means_model_was_overconfident": a < 1,
         "train_margin_error_std": residual_std, "live_margin_std": nm.MARGIN_STD,
         "test_logloss_change": c_change, "standard_error": c_se, "verdict": verdict(c_change, c_se)}
+    clearly = c_change < -1.96 * c_se if not math.isnan(c_se) else False
+    sane = 0.6 <= a <= 1.4 and abs(b) <= 0.3
+    final_a, final_b = fit_platt([nm.margin_to_home_win_prob(margin_fn(r)) for r in rows], [1.0 if won(r) else 0.0 for r in rows]) if clearly else (1.0, 0.0)
+    report["calibration"].update({
+        "apply_to_live_model": bool(clearly and sane), "final_a": final_a, "final_b": final_b,
+        "rule": "applied only when the held-out test is clearly better (change < -1.96 standard errors) and the fit is sane"})
     report["combined"] = {
         "uses_injury_adjustment": use_injury, "uses_platt": True,
         "test_logloss": sum(after) / len(after), "live_test_logloss": report["live_model_test"]["logloss"],
         "change_vs_live": c_live, "standard_error": c_live_se, "verdict": verdict(c_live, c_live_se),
         "hit_rate": sum((apply_platt(nm.margin_to_home_win_prob(margin_fn(r)), a, b) >= 0.5) == won(r) for r in test) / len(test)}
     return report
+
+
+def write_calibration(report, path=CALIBRATION_PATH):
+    """Saves the verdict where the live model looks for it. Always written, so the file shows the latest decision."""
+    cal = report["calibration"]
+    payload = {"applied": cal["apply_to_live_model"], "a": cal["final_a"], "b": cal["final_b"],
+               "decided_at": report.get("generated_at"), "games_used": report["games_used"],
+               "test_logloss_change": cal["test_logloss_change"], "standard_error": cal["standard_error"]}
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2)
+        handle.write("\n")
 
 
 def main():
@@ -348,6 +372,7 @@ def main():
     with open(REPORT_PATH, "w", encoding="utf-8") as handle:
         json.dump(report, handle, indent=2, default=str)
         handle.write("\n")
+    write_calibration(report)
     log.info("research_report_written", extra={"ctx": {"games_used": report["games_used"]}})
 
 

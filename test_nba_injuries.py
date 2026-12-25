@@ -212,3 +212,14 @@ def test_runner_carries_on_when_the_injury_feed_is_down():
         raise ni.InjuryDataError("ESPN unreachable")
     tips, preds = nr.run_nba("2026-11-11", runner_deps(down))
     assert tips and preds[0]["inputs"]["injuries"] == {"checked": False, "home": [], "away": [], "stand_down": []}
+
+
+# ---------------------------------------------------------------- absence load (feeds the margin model)
+
+def test_absence_load_counts_recent_regulars_by_status():
+    today = datetime.date(2026, 12, 24)
+    def entry(status, ppg, mpg=30.0, games=10, last="2026-12-20"):
+        return {"status": status, "importance": {"games": games, "mpg": mpg, "ppg": ppg, "last_played": last}}
+    entries = [entry("out", 25.0), entry("day_to_day", 10.0), entry("out", 8.0, mpg=12.0),
+               entry("out", 20.0, last="2026-10-01"), entry("out", 20.0, games=2), {"status": "out", "importance": None}]
+    assert ni.absence_load(entries, today) == 30.0     # 25 + 0.5*10; bench, long-gone, thin-sample, unknown ignored

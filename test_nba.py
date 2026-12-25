@@ -400,8 +400,8 @@ def test_shorter_periods_trust_form_less_and_have_smaller_spread():
     assert nm.predict_margin(home, away) == pytest.approx(hc + 0.6 * 10)
     assert nm.period_margin(home, away, "q1") == pytest.approx(hc * 0.25 + 0.25 * 2.5)
     assert nm.period_margin(home, away, "h1") == pytest.approx(hc * 0.5 + 0.4 * 5)
-    assert nm.period_sigmas("q1") == (pytest.approx(nm.MARGIN_STD / 2), pytest.approx(9.0))
-    assert nm.period_sigmas("full") == (nm.MARGIN_STD, 18.0)
+    assert nm.period_sigmas("q1") == (pytest.approx(nm.MARGIN_STD / 2), pytest.approx(nm.TOTAL_STD / 2))
+    assert nm.period_sigmas("full") == (nm.MARGIN_STD, nm.TOTAL_STD)
 
 
 def test_period_view_needs_quarter_data_for_halves_and_quarters():
@@ -822,3 +822,42 @@ def test_stats_attach_a_rating_to_team_form():
     assert top["rating"] > 0 > bottom["rating"]
     assert top["rating"] == pytest.approx(-bottom["rating"], abs=0.01)
     assert stats.team_form(99) is None
+
+
+# ---------------------------------------------------------------- injuries move the number (archive study)
+
+def test_absent_regulars_move_the_margin_for_full_game_and_scale_for_periods():
+    home, away = qform(diff=3), qform(diff=3)
+    even = nm.period_margin(home, away, "full")
+    hurt = nm.period_margin({**home, "absent_ppg": 20.0}, away, "full")
+    assert hurt == pytest.approx(even - nm.INJURY_POINTS_PER_PPG * 20.0)
+    helped = nm.period_margin(home, {**away, "absent_ppg": 20.0}, "full")
+    assert helped == pytest.approx(even + nm.INJURY_POINTS_PER_PPG * 20.0)
+    half = nm.period_margin({**home, "absent_ppg": 20.0}, away, "h1")
+    assert half < nm.period_margin(home, away, "h1")
+
+
+def test_forms_without_absence_data_are_unchanged():
+    assert nm.period_margin(form(diff=2), form(diff=-1), "full") == nm.period_margin(
+        {**form(diff=2), "absent_ppg": 0.0}, {**form(diff=-1), "absent_ppg": 0.0}, "full")
+
+
+# ---------------------------------------------------------------- automatic calibration
+
+def test_calibration_file_is_used_only_when_applied_and_sane(tmp_path):
+    def write(payload):
+        path = tmp_path / "cal.json"
+        path.write_text(payload)
+        return str(path)
+    assert nm.load_calibration(write('{"applied": true, "a": 0.9, "b": 0.05}')) == (0.9, 0.05)
+    assert nm.load_calibration(write('{"applied": false, "a": 0.9, "b": 0.05}')) is None
+    assert nm.load_calibration(write('{"applied": true, "a": 3.0, "b": 0.0}')) is None      # absurd fit refused
+    assert nm.load_calibration(write("{broken")) is None
+    assert nm.load_calibration(str(tmp_path / "missing.json")) is None
+
+
+def test_calibrate_shrinks_toward_even_and_only_touches_full_game():
+    assert nm.calibrate(0.8, "full", (0.8, 0.0)) < 0.8
+    assert nm.calibrate(0.8, "full", (0.8, 0.0)) > 0.5
+    assert nm.calibrate(0.8, "h1", (0.8, 0.0)) == 0.8
+    assert nm.calibrate(0.8, "full", None) == 0.8 or nm._CALIBRATION is not None

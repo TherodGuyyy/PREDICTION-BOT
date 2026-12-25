@@ -1,0 +1,9 @@
+{
+  "applied": false,
+  "a": 1.0,
+  "b": 0.0,
+  "decided_at": "2026-12-25T01:42:31.236111+00:00",
+  "games_used": 1622,
+  "test_logloss_change": -0.0002994556421402575,
+  "standard_error": 0.0010016056038867549
+}
