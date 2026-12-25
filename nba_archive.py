@@ -84,6 +84,12 @@ def _competitors(competition):
     return (home, away) if home and away else None
 
 
+def _four_quarters(values):
+    """[Q1..Q4] (overtime left out, as in the live data) or None if any quarter is missing."""
+    first_four = values[:4]
+    return first_four if len(first_four) == 4 and all(q is not None for q in first_four) else None
+
+
 def parse_scoreboard(body):
     """ESPN scoreboard -> (finished games without box-score details, number skipped)."""
     games, skipped = [], 0
@@ -109,8 +115,8 @@ def parse_scoreboard(body):
             "home_team": {"id": home["id"], "full_name": home["name"]},
             "visitor_team": {"id": away["id"], "full_name": away["name"]},
             "home_score": int(home["score"]), "away_score": int(away["score"]),
-            "home_q": [q for q in home["quarters"] if q is not None],
-            "away_q": [q for q in away["quarters"] if q is not None],
+            "home_q": _four_quarters(home["quarters"]),
+            "away_q": _four_quarters(away["quarters"]),
             "status": "post",
         })
     return games, skipped

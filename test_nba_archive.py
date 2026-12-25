@@ -17,7 +17,7 @@ def event(eid, date="2026-12-23T20:00Z", done=True):
     return {"id": eid, "date": date, "season": {"type": 2},
             "status": {"type": {"completed": done, "state": "post" if done else "pre"}},
             "competitions": [{"competitors": [
-                {"homeAway": "home", "score": "110", "linescores": [{"value": 30}, {"value": 25}], "team": {"id": "13", "displayName": "Los Angeles Lakers"}},
+                {"homeAway": "home", "score": "110", "linescores": [{"value": 30}, {"value": 25}, {"value": 28}, {"value": 27}, {"value": 5}], "team": {"id": "13", "displayName": "Los Angeles Lakers"}},
                 {"homeAway": "away", "score": "104", "linescores": [{"value": 20}], "team": {"id": "2", "displayName": "Boston Celtics"}}]}]}
 
 
@@ -54,7 +54,7 @@ class FakeClient:
 def test_parse_scoreboard_keeps_finished_only():
     games, skipped = na.parse_scoreboard({"events": [event("1"), event("2", done=False)]})
     assert [g["id"] for g in games] == ["1"] and skipped == 1
-    assert games[0]["home_score"] == 110 and games[0]["home_q"] == [30, 25] and games[0]["kind"] == "regular"
+    assert games[0]["home_score"] == 110 and games[0]["home_q"] == [30, 25, 28, 27] and games[0]["away_q"] is None and games[0]["kind"] == "regular"
 
 
 def test_parse_box_details_skips_dnp_and_reads_totals():
