@@ -76,7 +76,11 @@ MAX_PLAUSIBLE_HANDICAP = 25.0   # full-game handicap lines beyond this are not r
 MARKET_BLEND = 0.5
 TOTAL_MARKET_WEIGHT = 0.7
 FATIGUE_TOTAL_PENALTY = 1.0
-NBA_MAX_TIPS_PER_DAY = 8
+NBA_MAX_TIPS_PER_DAY = 5
+# Settled tips show NO link between a bigger claimed edge and a better result (edges above 20%
+# won 2 of 4, while the earlier fake 25-35% "edges" were all feed errors). A huge edge is more
+# likely a data problem than a gift, so such tips are not sent.
+MAX_BELIEVABLE_EDGE = 0.20
 # PAUSED 2026-12-24: the 13 settled moneyline tips (one-sided-odds games excluded) won 46% while
 # the model claimed about 65%, and break-even was 58%. Handicap tips (38) won 68%. Winner
 # predictions are still recorded in the ledger, so the evidence keeps building; set this to

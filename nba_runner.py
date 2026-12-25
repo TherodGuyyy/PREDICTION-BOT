@@ -23,7 +23,7 @@ import time
 import requests
 
 import rundown_client as rc
-from nba_model import NBA_MAX_TIPS_PER_DAY, build_prediction, find_all_tips, format_digest
+from nba_model import MAX_BELIEVABLE_EDGE, NBA_MAX_TIPS_PER_DAY, build_prediction, find_all_tips, format_digest
 from nba_injuries import InjuryDataError
 from nba_stats_fetcher import NbaDataError
 from structured_logging import get_logger
@@ -150,9 +150,25 @@ def _safe_status(debug_status, home, away, today):
 
 
 def select_tips(tips, cap=NBA_MAX_TIPS_PER_DAY):
-    """Best first (by win probability, edge breaks ties), capped like the other sports."""
-    ranked = sorted(tips, key=lambda t: (t["our_estimated_prob"], t["edge"]), reverse=True)
-    return ranked[:cap]
+    """
+    Which tips are actually sent. Three risk controls, in order:
+      1. drop tips with an unbelievably large edge (probably a feed error, not a bargain);
+      2. keep only the best tip per game, so several bets on one game (full game, half, total)
+         never stack the same risk;
+      3. best first (win probability, edge breaks ties), capped per day.
+    """
+    believable = [t for t in tips if t["edge"] <= MAX_BELIEVABLE_EDGE]
+    if len(believable) < len(tips):
+        log.info("nba_tips_dropped_edge_too_large", extra={"ctx": {"dropped": len(tips) - len(believable)}})
+    ranked = sorted(believable, key=lambda t: (t["our_estimated_prob"], t["edge"]), reverse=True)
+    per_game, seen = [], set()
+    for tip in ranked:
+        game_id = tip.get("game_id")
+        if game_id is not None and game_id in seen:
+            continue
+        seen.add(game_id)
+        per_game.append(tip)
+    return per_game[:cap]
 
 
 def send_digest(predictions, date_str, send=None, sleep=time.sleep):

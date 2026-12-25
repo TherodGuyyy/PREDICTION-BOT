@@ -635,10 +635,21 @@ def test_runner_finds_period_tips_when_quarter_data_and_lines_exist():
 
 
 def test_select_tips_ranks_and_caps():
-    tips = [{"our_estimated_prob": p, "edge": 0.05} for p in (0.61, 0.9, 0.7, 0.65, 0.8, 0.75, 0.62, 0.66, 0.68)]
+    tips = [{"our_estimated_prob": p, "edge": 0.05, "game_id": i} for i, p in enumerate((0.61, 0.9, 0.7, 0.65, 0.8, 0.75, 0.62, 0.66, 0.68))]
     picked = nr.select_tips(tips)
-    assert len(picked) == nm.NBA_MAX_TIPS_PER_DAY == 8
+    assert len(picked) == nm.NBA_MAX_TIPS_PER_DAY == 5
     assert [t["our_estimated_prob"] for t in picked][:3] == [0.9, 0.8, 0.75]
+
+
+def test_select_tips_drops_huge_edges_and_keeps_one_tip_per_game():
+    tips = [
+        {"our_estimated_prob": 0.9, "edge": 0.30, "game_id": 1},   # too good to be true: dropped
+        {"our_estimated_prob": 0.7, "edge": 0.10, "game_id": 2},
+        {"our_estimated_prob": 0.65, "edge": 0.12, "game_id": 2},  # same game, weaker: dropped
+        {"our_estimated_prob": 0.6, "edge": 0.09, "game_id": 3},
+    ]
+    picked = nr.select_tips(tips)
+    assert [(t["game_id"], t["our_estimated_prob"]) for t in picked] == [(2, 0.7), (3, 0.6)]
 
 
 def test_send_digest_sends_each_message_and_nothing_when_empty():
