@@ -8,7 +8,7 @@ rebounds, assists and threes numbers, then checks itself against the real result
 
 ```mermaid
 flowchart LR
-    A[GitHub Actions<br/>runs daily 10:00 New York] --> B[run.ts<br/>starts everything]
+    A[GitHub Actions<br/>runs daily 12:30 Lagos time] --> B[run.ts<br/>starts everything]
     B --> C[ESPN adapter<br/>fetches yesterday's box scores<br/>and today's games]
     C --> D[(history.json<br/>every player's recent games)]
     D --> E[Projection maths<br/>minutes x rate, spread of results]

@@ -1,11 +1,11 @@
 name: Player Stats Daily Alert
 
-# Runs every day at 15:00 UTC (10:00 New York) so the alert lands before the evening games.
+# Runs every day at 11:30 UTC (12:30 in Lagos, 6:30 in New York) so the alert lands around midday for you.
 # You can also press "Run workflow" in the Actions tab to run it now.
 # It saves its memory (player history and the prediction scorecard) back into player-stats/data.
 on:
   schedule:
-    - cron: "0 15 * * *"
+    - cron: "30 11 * * *"
   workflow_dispatch: {}
 
 permissions:
