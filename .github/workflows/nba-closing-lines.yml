@@ -1,0 +1,45 @@
+name: NBA Closing Lines
+
+# Every 30 minutes through the NBA evening (UTC), re-reads the odds for games that
+# tip off within the hour and stores the latest price next to each sent tip in
+# nba_ledger.json. That last price is the "closing line"; comparing it with the price
+# we tipped at (closing-line value) shows whether our tips really beat the market.
+# Does nothing (and commits nothing) when no tipped game is about to start.
+on:
+  schedule:
+    - cron: "*/30 16-23 * * *"
+    - cron: "*/30 0-3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-ledger
+  cancel-in-progress: false
+
+jobs:
+  closing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Refresh closing lines
+        env:
+          THERUNDOWN_API_KEY: ${{ secrets.THERUNDOWN_API_KEY }}
+        run: python nba_clv.py
+
+      - name: Save the ledger
+        run: |
+          git config user.name "nba-closing-lines"
+          git config user.email "actions@users.noreply.github.com"
+          git add nba_ledger.json
+          git diff --cached --quiet || (git commit -m "NBA closing lines [skip ci]" && git pull --rebase && git push)

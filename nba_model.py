@@ -441,7 +441,7 @@ def build_prediction(game, home_form, away_form, market=None, periods_available=
     total = view["anchored_total"]
     margin = view["final_margin"]
     return {
-        "game_id": game.get("id"), "game_date": game.get("date"),
+        "game_id": game.get("id"), "game_date": game.get("date"), "start_time": game.get("datetime"),
         "matchup": _label(game), "home": home_name, "away": away_name,
         "inputs": {"home": _inputs(home_form), "away": _inputs(away_form)},
         "favorite": home_name if favorite_is_home else away_name,

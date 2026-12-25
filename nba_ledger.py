@@ -122,7 +122,7 @@ def build_calls(prediction, tips, sent_keys):
 def build_record(prediction, tips, sent_keys, run_date):
     return {
         "game_id": prediction["game_id"], "game_date": prediction.get("game_date") or run_date,
-        "run_date": run_date, "matchup": prediction["matchup"],
+        "run_date": run_date, "start_time": prediction.get("start_time"), "matchup": prediction["matchup"],
         "home": prediction["home"], "away": prediction["away"],
         "inputs": prediction.get("inputs") or {},
         "calls": build_calls(prediction, tips, sent_keys),
@@ -332,7 +332,9 @@ def record_and_grade(predictions, tips, selected_tips, run_date, store=None, get
         return None
     log.info("nba_ledger_saved", extra={"ctx": {
         "saved_forecasts": saved, "newly_graded_games": len(newly), "games_in_ledger": len(data["games"])}})
-    return {"newly_graded": newly, "summary": summarize(data), "saved": saved}
+    from nba_clv import clv_summary, format_clv   # imported here: nba_clv itself uses this module
+    return {"newly_graded": newly, "summary": summarize(data), "saved": saved,
+            "clv_text": format_clv(clv_summary(data))}
 
 
 # ---------------------------------------------------------------- track record (pure)
@@ -462,6 +464,8 @@ def format_report(result):
     if t["n"]:
         lines.append(f"Tips sent: {t['hit']} won, {t['miss']} lost, {t.get('pushes', 0)} push, "
                      f"profit {t['profit']:+.1f} units at 1 unit each")
+    if result.get("clv_text"):
+        lines.append(result["clv_text"])
     if s["games_graded"] < 30:
         lines.append("\nToo few games so far to draw conclusions; treat these numbers as early signs only.")
 

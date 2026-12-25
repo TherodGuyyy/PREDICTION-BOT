@@ -11,6 +11,11 @@ on:
  
 permissions:
   contents: write   # needed so the workflow can commit tips_log.json back to the repo
+
+# Shares a lock with the closing-lines job so the two never edit nba_ledger.json at once.
+concurrency:
+  group: nba-ledger
+  cancel-in-progress: false
  
 jobs:
   run-bot:
