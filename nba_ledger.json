@@ -54321,6 +54321,13 @@
      "pred_total": 54.2
     },
     {
+     "closing": {
+      "at": "2026-12-28T00:07:10.884963+00:00",
+      "close_line": 12.5,
+      "close_odds": 1.8772,
+      "line_clv": -2.0,
+      "price_clv": null
+     },
      "edge": 0.134,
      "id": "tip:full:handicap:away:10.5",
      "kind": "tip",
