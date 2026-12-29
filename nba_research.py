@@ -175,7 +175,7 @@ def build_rows(games):
                 home_load, home_absent = team_absence_load(team_history.get(home_id, []), players.get("home") or [])
                 away_load, away_absent = team_absence_load(team_history.get(away_id, []), players.get("away") or [])
                 rows.append({
-                    "season": season, "date": day, "home_id": home_id, "away_id": away_id,
+                    "game_id": game["id"], "season": season, "date": day, "home_id": home_id, "away_id": away_id,
                     "home_form": home_form, "away_form": away_form,
                     "actual_margin": game["home_score"] - game["away_score"],
                     "actual_total": game["home_score"] + game["away_score"],

@@ -46,6 +46,19 @@ honest its percentages have been (when it says 70%, does it happen about 70% of 
 
 Secrets live only in GitHub's secret store and environment variables, never in files.
 
+## Step-up stars and context (added 2026-12-30)
+
+- **How to read the alert:** a first line starting with a star, "STEP-UP ALERT", means a bench player is
+  taking over minutes from a high scorer who is out tonight. It is the first line so it shows in your phone
+  notification. The same star sits next to each such player.
+- **Injuries:** ESPN's injury list tells the bot who is out. Missing regular teammates lift role players
+  most (about +15% points when 20 points per game of teammates are out), stars much less.
+- **Opponent defence:** teams that allow more points than the league lift everyone, a little.
+- Effect sizes were measured on 28,000 player-games and shaved by 20% to stay modest
+  (`research/fit_effects.py`). The scorecard now also grades step-up picks separately.
+- Blowout risk was tested and NOT built: the game model cannot predict blowouts well enough
+  (starters only play about 1 minute less when the model expects a lopsided game).
+
 ## Honest limits
 
 - No bookmaker lines (they cost money), so the bot shows the player's own likely range, not "over/under" bets.

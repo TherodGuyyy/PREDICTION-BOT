@@ -69,3 +69,15 @@ export interface HistoryStore {
   load(): Promise<PlayerLine[]>;
   save(lines: readonly PlayerLine[]): Promise<void>;
 }
+
+/** A player ESPN lists as unavailable. We match him to a team through his own game history. */
+export interface InjuredPlayer {
+  personId: number;
+  name: string;
+  status: 'out' | 'day_to_day';
+}
+
+/** A source of the league-wide injury list. */
+export interface InjuryFeed {
+  getInjured(): Promise<InjuredPlayer[]>;
+}

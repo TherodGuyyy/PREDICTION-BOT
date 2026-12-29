@@ -8,9 +8,10 @@
  * A bad single game or day is logged and skipped. Only failing to send the alert fails the run.
  */
 
-import { formatAlert, selectPicks } from './domain/alerts';
-import { calibrationReport, entriesFromPicks, formatReport, gradeEntries } from './domain/ledger';
-import { GameFeed, HistoryStore, PlayerLine } from './domain/types';
+import { formatAlert, PickContext, selectPicks } from './domain/alerts';
+import { absenceByTeam, defenceByTeam } from './domain/context';
+import { calibrationReport, entriesFromPicks, formatReport, formatStepUpScore, gradeEntries, stepUpScore } from './domain/ledger';
+import { GameFeed, HistoryStore, InjuryFeed, PlayerLine } from './domain/types';
 import { PlayerStatsError } from './errors';
 import { Logger } from './logger';
 import { Notifier } from './telegram';
@@ -18,6 +19,8 @@ import { LedgerStore } from './store';
 
 export interface PipelineDeps {
   feed: GameFeed;
+  /** Optional: without it (or if it fails) alerts still go out, just without injury context. */
+  injuries?: InjuryFeed;
   history: HistoryStore;
   ledger: LedgerStore;
   notifier: Notifier;
@@ -85,6 +88,26 @@ export async function catchUp(deps: PipelineDeps, history: PlayerLine[], today: 
   return [...history, ...added];
 }
 
+/** Injuries (who is out) and opponent defence. A failure only means a plainer alert, never a missing one. */
+export async function buildContext(deps: PipelineDeps, history: PlayerLine[], nowIso: string): Promise<PickContext> {
+  const context: PickContext = { defence: defenceByTeam(history) };
+  if (!deps.injuries) {
+    return context;
+  }
+  try {
+    const injured = await deps.injuries.getInjured();
+    context.absence = absenceByTeam(injured, history, nowIso);
+    context.injured = new Map(injured.map((p) => [p.personId, p.status]));
+    deps.log.info('injury_context_built', { injured: injured.length, teamsWithAbsences: context.absence.size });
+  } catch (err) {
+    if (!(err instanceof PlayerStatsError)) {
+      throw err;
+    }
+    deps.log.warn('injuries_unavailable', { error: err.message });
+  }
+  return context;
+}
+
 export async function runDaily(deps: PipelineDeps, backfillDays: number): Promise<void> {
   const now = deps.now();
   const today = easternDate(now);
@@ -109,9 +132,11 @@ export async function runDaily(deps: PipelineDeps, backfillDays: number): Promis
     return;
   }
 
-  const picks = selectPicks(todays, history, now.toISOString());
+  const context = await buildContext(deps, history, now.toISOString());
+  const picks = selectPicks(todays, history, now.toISOString(), undefined, context);
   const scorecard = formatReport(calibrationReport(graded));
-  await deps.notifier.send([formatAlert(picks, today), scorecard].filter(Boolean).join('\n\n'));
+  const stepUps = formatStepUpScore(stepUpScore(graded));
+  await deps.notifier.send([formatAlert(picks, today), scorecard, stepUps].filter(Boolean).join('\n\n'));
 
   const fresh = entriesFromPicks(picks, today);
   await deps.ledger.save([...graded.filter((e) => e.date !== today), ...fresh]);

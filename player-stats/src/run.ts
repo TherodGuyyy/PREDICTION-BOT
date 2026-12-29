@@ -2,6 +2,7 @@
 
 import path from 'node:path';
 import { EspnFeed } from './adapters/espnFeed';
+import { EspnInjuryFeed } from './adapters/espnInjuries';
 import { loadConfig } from './config';
 import { PlayerStatsError } from './errors';
 import { JsonHttpClient } from './http';
@@ -18,6 +19,7 @@ async function main(): Promise<void> {
     await runDaily(
       {
         feed: new EspnFeed(http, log),
+        injuries: new EspnInjuryFeed(http, log),
         history: new FileHistoryStore(path.join(config.dataDir, 'history.json')),
         ledger: new FileLedgerStore(path.join(config.dataDir, 'ledger.json')),
         notifier: new TelegramNotifier(config.telegramToken, config.telegramChatId, { logger: log }),

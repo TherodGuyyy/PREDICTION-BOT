@@ -18,6 +18,9 @@ export interface LedgerEntry {
   mean: number;
   atLeast: number;
   probability: number;
+  stepUp?: boolean; // a bench player taking over from a high scorer who is out
+  absentLoad?: number; // points per game of missing teammates behind the adjustment
+  defence?: number; // opponent leakiness vs league behind the adjustment
   outcome?: boolean; // filled in when graded
   actual?: number;
 }
@@ -25,7 +28,7 @@ export interface LedgerEntry {
 export function entriesFromPicks(picks: readonly PlayerPick[], date: string): LedgerEntry[] {
   return picks.flatMap((p) =>
     p.stats.flatMap((s) =>
-      s.rungs.map((r) => ({ date, gameId: p.gameId, personId: p.personId, name: p.name, stat: s.stat, mean: s.mean, atLeast: r.atLeast, probability: r.probability })),
+      s.rungs.map((r) => ({ date, gameId: p.gameId, personId: p.personId, name: p.name, stat: s.stat, mean: s.mean, atLeast: r.atLeast, probability: r.probability, stepUp: p.stepUpFor.length > 0, absentLoad: p.absentLoad, defence: p.defence })),
     ),
   );
 }
@@ -77,6 +80,23 @@ export function calibrationReport(entries: readonly LedgerEntry[]): Report {
     });
   }
   return { graded: graded.length, brier, buckets };
+}
+
+/** Did the step-up picks (the new context feature) do as well as the model claimed? */
+export function stepUpScore(entries: readonly LedgerEntry[]): { graded: number; said: number; happened: number } | null {
+  const graded = entries.filter((e) => e.stepUp && e.outcome !== undefined);
+  if (graded.length < 15) {
+    return null;
+  }
+  return {
+    graded: graded.length,
+    said: graded.reduce((s, e) => s + e.probability, 0) / graded.length,
+    happened: graded.filter((e) => e.outcome).length / graded.length,
+  };
+}
+
+export function formatStepUpScore(score: ReturnType<typeof stepUpScore>): string {
+  return score ? `Step-up picks so far (${score.graded} graded numbers): said ${Math.round(score.said * 100)}% on average, happened ${Math.round(score.happened * 100)}%.` : '';
 }
 
 export function formatReport(report: Report): string {
