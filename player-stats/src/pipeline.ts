@@ -15,7 +15,7 @@ import { GameFeed, HistoryStore, InjuryFeed, PlayerLine } from './domain/types';
 import { PlayerStatsError } from './errors';
 import { Logger } from './logger';
 import { Notifier } from './telegram';
-import { LedgerStore } from './store';
+import { LedgerStore, SentMarker } from './store';
 
 export interface PipelineDeps {
   feed: GameFeed;
@@ -24,6 +24,10 @@ export interface PipelineDeps {
   history: HistoryStore;
   ledger: LedgerStore;
   notifier: Notifier;
+  /** Optional: stops a second trigger on the same day from sending the alert again. */
+  sent?: SentMarker;
+  /** Send even if today's alert already went out (manual runs). */
+  force?: boolean;
   log: Logger;
   sleep: (ms: number) => Promise<void>;
   now: () => Date;
@@ -132,12 +136,19 @@ export async function runDaily(deps: PipelineDeps, backfillDays: number): Promis
     return;
   }
 
+  if (deps.sent && !deps.force && (await deps.sent.lastSent()) === today) {
+    deps.log.info('alert_already_sent_today', { date: today });
+    await deps.ledger.save(graded);
+    return;
+  }
+
   const context = await buildContext(deps, history, now.toISOString());
   const picks = selectPicks(todays, history, now.toISOString(), undefined, context);
   const scorecard = formatReport(calibrationReport(graded));
   const stepUps = formatStepUpScore(stepUpScore(graded));
   await deps.notifier.send([formatAlert(picks, today), scorecard, stepUps].filter(Boolean).join('\n\n'));
 
+  await deps.sent?.markSent(today);
   const fresh = entriesFromPicks(picks, today);
   await deps.ledger.save([...graded.filter((e) => e.date !== today), ...fresh]);
   deps.log.info('run_complete', { picks: picks.length, ledgerRows: fresh.length });

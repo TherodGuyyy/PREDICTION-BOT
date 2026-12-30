@@ -59,3 +59,27 @@ export class FileLedgerStore implements LedgerStore {
     return writeJson(this.file, entries);
   }
 }
+
+/** Remembers the last day an alert was sent, so several scheduled triggers never send twice. */
+export interface SentMarker {
+  lastSent(): Promise<string | undefined>;
+  markSent(date: string): Promise<void>;
+}
+
+export class FileSentMarker implements SentMarker {
+  constructor(private readonly file: string) {}
+  async lastSent(): Promise<string | undefined> {
+    try {
+      return (await fs.readFile(this.file, 'utf8')).trim() || undefined;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+        return undefined;
+      }
+      throw err;
+    }
+  }
+  async markSent(date: string): Promise<void> {
+    await fs.mkdir(path.dirname(this.file), { recursive: true });
+    await fs.writeFile(this.file, `${date}\n`, 'utf8');
+  }
+}

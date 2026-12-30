@@ -8,7 +8,7 @@ import { PlayerStatsError } from './errors';
 import { JsonHttpClient } from './http';
 import { createLogger } from './logger';
 import { runDaily } from './pipeline';
-import { FileHistoryStore, FileLedgerStore } from './store';
+import { FileHistoryStore, FileLedgerStore, FileSentMarker } from './store';
 import { TelegramNotifier } from './telegram';
 
 async function main(): Promise<void> {
@@ -23,6 +23,8 @@ async function main(): Promise<void> {
         history: new FileHistoryStore(path.join(config.dataDir, 'history.json')),
         ledger: new FileLedgerStore(path.join(config.dataDir, 'ledger.json')),
         notifier: new TelegramNotifier(config.telegramToken, config.telegramChatId, { logger: log }),
+        sent: new FileSentMarker(path.join(config.dataDir, 'last_sent.txt')),
+        force: process.env.PLAYER_BOT_FORCE === '1',
         log,
         sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
         now: () => new Date(),

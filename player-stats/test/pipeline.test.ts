@@ -147,3 +147,45 @@ describe('runDaily', () => {
     expect(s.sent).toHaveLength(1);
   });
 });
+
+describe('once-a-day guard', () => {
+  function guarded(lastSent: string | undefined, force = false) {
+    const sent: string[] = [];
+    let marked: string | undefined;
+    const base = setupDeps();
+    const deps: PipelineDeps = {
+      ...base,
+      notifier: { send: async (t) => { sent.push(t); } },
+      sent: { lastSent: async () => lastSent, markSent: async (d) => { marked = d; } },
+      force,
+    };
+    return { deps, sent, marked: () => marked };
+  }
+  function setupDeps(): PipelineDeps {
+    return {
+      feed: { getGamesOn: async (d) => (d === '2026-12-24' ? [game] : []), getBoxscore: async () => { throw new HttpStatusError('espn', 500); } },
+      history: { load: async () => history, save: async () => {} },
+      ledger: { load: async () => [], save: async () => {} },
+      notifier: { send: async () => {} }, log: quiet, sleep: async () => {}, now: () => new Date('2026-12-24T15:00:00Z'),
+    };
+  }
+
+  it('sends once, then skips a second trigger the same day', async () => {
+    const first = guarded(undefined);
+    await runDaily(first.deps, 3);
+    expect(first.sent).toHaveLength(1);
+    expect(first.marked()).toBe('2026-12-24');
+    const second = guarded('2026-12-24');
+    await runDaily(second.deps, 3);
+    expect(second.sent).toHaveLength(0);
+  });
+
+  it('sends anyway when forced, and on a new day', async () => {
+    const forced = guarded('2026-12-24', true);
+    await runDaily(forced.deps, 3);
+    expect(forced.sent).toHaveLength(1);
+    const nextDay = guarded('2026-12-23');
+    await runDaily(nextDay.deps, 3);
+    expect(nextDay.sent).toHaveLength(1);
+  });
+});

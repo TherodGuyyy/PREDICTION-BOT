@@ -1,11 +1,17 @@
 name: Player Stats Daily Alert
 
-# Runs every day at 11:30 UTC (12:30 in Lagos, 6:30 in New York) so the alert lands around midday for you.
-# You can also press "Run workflow" in the Actions tab to run it now.
-# It saves its memory (player history and the prediction scorecard) back into player-stats/data.
+# GitHub's free scheduler often starts runs hours late (we measured 5 to 10 hours), so the alert is
+# triggered four times each morning (05:07, 07:07, 09:07 and 11:07 UTC; that is 06:07 to 12:07 in Lagos).
+# Whichever trigger GitHub actually starts first sends the alert; the rest see that today's alert
+# already went out and do nothing (player-stats/data/last_sent.txt). Odd minutes are used because
+# the top of the hour is the busiest moment.
+# "Run workflow" by hand always sends.
 on:
   schedule:
-    - cron: "30 11 * * *"
+    - cron: "7 5 * * *"
+    - cron: "7 7 * * *"
+    - cron: "7 9 * * *"
+    - cron: "7 11 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -39,6 +45,7 @@ jobs:
         env:
           PLAYER_BOT_TELEGRAM_TOKEN: ${{ secrets.PLAYER_BOT_TELEGRAM_TOKEN }}
           PLAYER_BOT_TELEGRAM_CHAT_ID: ${{ secrets.PLAYER_BOT_TELEGRAM_CHAT_ID }}
+          PLAYER_BOT_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: npm run bot
 
       - name: Save history and scorecard
@@ -47,5 +54,5 @@ jobs:
         run: |
           git config user.name "player-stats-bot"
           git config user.email "player-stats-bot@users.noreply.github.com"
-          git add player-stats/data/history.json player-stats/data/ledger.json
+          git add player-stats/data/history.json player-stats/data/ledger.json player-stats/data/last_sent.txt
           git diff --cached --quiet || (git commit -m "Player stats data update [skip ci]" && git pull --rebase && git push)
