@@ -1,4 +1,4 @@
-import { formatAlert, selectPicks, STEP_UP_MARK } from '../src/domain/alerts';
+import { DEFAULT_ALERT_SETTINGS, formatAlert, selectPicks, STEP_UP_MARK } from '../src/domain/alerts';
 import { absenceByTeam, defenceByTeam } from '../src/domain/context';
 import { contextFactor, minutesBoost, tierOf, MAX_FACTOR } from '../src/domain/effects';
 import { entriesFromPicks, stepUpScore } from '../src/domain/ledger';
@@ -80,7 +80,7 @@ describe('step-up alerts', () => {
     expect(guy.stepUpFor.map((s) => s.name)).toEqual(['Big Star']);
     expect(withContext.some((p) => p.name === 'Big Star')).toBe(false);
     expect(withContext[0]!.name).toBe('Bench Guy'); // step-ups come first
-    const base = selectPicks([{ ...game }], history.filter((l) => l.personId === 2), NOW, { ...{ minProjectedMinutes: 10, maxPlayers: 12, activeWithinDays: 10, minStepUpMinutes: 10, starOutPpg: 15, minStepUpLoad: 15 } }, { defence: new Map() })[0]!;
+    const base = selectPicks([{ ...game }], history.filter((l) => l.personId === 2), NOW, { ...DEFAULT_ALERT_SETTINGS, radarMinPpg: 0, radarMinMinutes: 10 }, { defence: new Map() })[0]!;
     const baseMean = base.stats.find((s) => s.stat === 'points')!.mean;
     expect(guy.stats.find((s) => s.stat === 'points')!.mean).toBeGreaterThan(baseMean * 1.1);
     expect(guy.minutes).toBeGreaterThan(base.minutes);
@@ -126,5 +126,46 @@ describe('buildContext', () => {
     const ctx = await buildContext(deps({ getInjured: async () => { throw new HttpStatusError('espn', 500); } }), history, NOW);
     expect(ctx.absence).toBeUndefined();
     expect(ctx.defence).toBeDefined();
+  });
+});
+
+
+describe('sections: headliners and under the radar', () => {
+  function team(id: number, tricode: string, players: Array<{ id: number; ppg: number; min: number; reb?: number }>): PlayerLine[] {
+    return players.flatMap((p) => N.map((n) => line({ personId: p.id, n, teamId: id, teamTricode: tricode, name: `${tricode}-${p.id}`, points: p.ppg, minutes: p.min, rebounds: p.reb ?? 4, opponentTricode: 'XXX' })));
+  }
+  const lakers = team(13, 'LAL', [
+    { id: 11, ppg: 28, min: 36, reb: 8 }, { id: 12, ppg: 24, min: 34 }, { id: 13, ppg: 22, min: 33 }, { id: 14, ppg: 21, min: 32 }, { id: 15, ppg: 20, min: 31 },
+    { id: 16, ppg: 12, min: 28 }, { id: 17, ppg: 10, min: 25 }, { id: 18, ppg: 15, min: 36 }, { id: 19, ppg: 6, min: 20 },
+  ]);
+  const hist = lakers;
+  const g: ScheduledGame = { ...game, home: { id: 13, tricode: 'LAL' }, away: { id: 2, tricode: 'MIA' } };
+
+  it('caps headliners at 4 and keeps only 8-20 ppg, 22-34 minute players under the radar', () => {
+    const picks = selectPicks([g], hist, NOW, undefined, { defence: new Map() });
+    const by = (s: string) => picks.filter((p) => p.section === s).map((p) => p.name);
+    expect(by('headliner')).toEqual(['LAL-11', 'LAL-12', 'LAL-13', 'LAL-14']); // 5th star is cut, ordered by minutes
+    expect(by('radar').sort()).toEqual(['LAL-16', 'LAL-17']);                   // 36 min and 6 ppg players excluded
+  });
+
+  it('ranks under-the-radar players by the extra the model sees, and orders sections step-ups, headliners, radar', () => {
+    const extra = [...hist, ...team(14, 'BOS', [{ id: 21, ppg: 25, min: 35 }, { id: 22, ppg: 9, min: 26 }, { id: 23, ppg: 14, min: 29 }])];
+    const game2: ScheduledGame = { ...g, gameId: 'g2', home: { id: 14, tricode: 'BOS' }, away: { id: 13, tricode: 'LAL' } };
+    // a leaky LAL defence lifts both Boston players; the one with the bigger fitted lift ranks first
+    const picks = selectPicks([game2], extra, NOW, undefined, { defence: new Map([['LAL', 0.06], ['BOS', 0]]) });
+    const radar = picks.filter((p) => p.section === 'radar' && p.teamTricode === 'BOS');
+    expect(radar.map((p) => p.name)).toEqual(['BOS-23', 'BOS-22']); // the 14ppg player's rebounds/assists react more to a leaky defence, so he ranks first
+    expect(radar[0]!.edge).toBeGreaterThan(radar[1]!.edge);
+    const order = { step_up: 0, headliner: 1, radar: 2 } as const;
+    const ranks = picks.map((p) => order[p.section]);
+    expect(ranks).toEqual([...ranks].sort());
+  });
+
+  it('prints section headings and puts a headliner\'s rebounds before points', () => {
+    const text = formatAlert(selectPicks([g], hist, NOW, undefined, { defence: new Map() }), '2026-12-30');
+    expect(text).toContain('HEADLINERS');
+    expect(text).toContain('UNDER THE RADAR');
+    const block = text.split('LAL-11')[1]!;
+    expect(block.indexOf('rebounds:')).toBeLessThan(block.indexOf('points:'));
   });
 });
