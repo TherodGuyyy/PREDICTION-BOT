@@ -1,14 +1,14 @@
 {
-  "games_used": 1660,
-  "train_games": 996,
-  "test_games": 664,
+  "games_used": 1666,
+  "train_games": 999,
+  "test_games": 667,
   "train_dates": [
     "2025-10-31",
     "2026-03-23"
   ],
   "test_dates": [
     "2026-03-23",
-    "2026-12-29"
+    "2026-12-30"
   ],
   "seasons": [
     "2025-26",
@@ -16,43 +16,43 @@
   ],
   "coin_flip_logloss": 0.6931471805599453,
   "live_model_test": {
-    "logloss": 0.5998367561427776,
-    "hit_rate": 0.6716867469879518,
-    "margin_mae": 11.786775638721391
+    "logloss": 0.5990925234473397,
+    "hit_rate": 0.6731634182908546,
+    "margin_mae": 11.749082379123534
   },
   "injuries": {
-    "points_lost_per_absent_point_scored": -0.13812519075165344,
-    "slope_standard_error": 0.01991759203021118,
+    "points_lost_per_absent_point_scored": -0.1379716022437265,
+    "slope_standard_error": 0.019900380991541133,
     "meaning": "each point per game of absent regulars moves the margin by this many points (expected negative for the absent team)",
-    "average_absent_load_home": 16.159143717728035,
-    "games_with_absence": 887,
-    "test_logloss_change": -0.00038290708257235367,
-    "standard_error": 0.006861295572136594,
+    "average_absent_load_home": 16.180355752577956,
+    "games_with_absence": 890,
+    "test_logloss_change": -0.0014034528256660524,
+    "standard_error": 0.006831893439835606,
     "verdict": "no clear difference"
   },
   "totals": {
-    "games": 664,
-    "live_rmse": 19.084046841605808,
-    "offdef_rmse": 19.123828845689093,
-    "average_of_both_rmse": 18.937320782576993,
-    "live_bias": -0.9948672666857912,
-    "offdef_bias": -1.395273336012935,
-    "offdef_vs_live_squared_error_change": 1.5199858666056938,
-    "offdef_standard_error": 6.871850930660769,
+    "games": 667,
+    "live_rmse": 18.93399944041906,
+    "offdef_rmse": 18.971139104621827,
+    "average_of_both_rmse": 18.78523344727438,
+    "live_bias": -1.1815470241069939,
+    "offdef_bias": -1.585626990440267,
+    "offdef_vs_live_squared_error_change": 1.407784117122242,
+    "offdef_standard_error": 6.6984375103284215,
     "offdef_verdict": "no clear difference",
-    "average_vs_live_squared_error_change": -5.5787254303824305,
-    "average_standard_error": 3.466265576089675,
+    "average_vs_live_squared_error_change": -5.611339141193507,
+    "average_standard_error": 3.3789166211856974,
     "average_verdict": "no clear difference",
     "note": "Lower error than the live total is progress, but beating the bookmaker's line is a higher bar we cannot test without historical lines."
   },
   "calibration": {
-    "platt_a": 1.0681642215920448,
-    "platt_b": -0.012259237282878139,
+    "platt_a": 1.0690693130628566,
+    "platt_b": -0.013228648723258058,
     "a_below_1_means_model_was_overconfident": false,
-    "train_margin_error_std": 13.960129648578809,
+    "train_margin_error_std": 13.9496543024183,
     "live_margin_std": 13.3,
-    "test_logloss_change": -0.0002839975070973843,
-    "standard_error": 0.0009177531920188617,
+    "test_logloss_change": -0.000365153018908222,
+    "standard_error": 0.0009265598140799077,
     "verdict": "no clear difference",
     "apply_to_live_model": false,
     "final_a": 1.0,
@@ -62,12 +62,12 @@
   "combined": {
     "uses_injury_adjustment": true,
     "uses_platt": true,
-    "test_logloss": 0.5991698515531078,
-    "live_test_logloss": 0.5998367561427776,
-    "change_vs_live": -0.0006669045896697426,
-    "standard_error": 0.007345825599823538,
+    "test_logloss": 0.5973239176027654,
+    "live_test_logloss": 0.5990925234473397,
+    "change_vs_live": -0.001768605844574281,
+    "standard_error": 0.007321489503248199,
     "verdict": "no clear difference",
-    "hit_rate": 0.6716867469879518
+    "hit_rate": 0.6731634182908546
   },
-  "generated_at": "2026-12-30T16:40:32.254862+00:00"
+  "generated_at": "2026-12-31T16:51:43.870255+00:00"
 }
