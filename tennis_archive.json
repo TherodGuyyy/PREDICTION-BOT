@@ -21779,6 +21779,166 @@
       "surface": "Unknown",
       "player_a_rank": null,
       "player_b_rank": null
+    },
+    {
+      "fixture_id": "525632455a7dce4e7ac800d81ce30cb0",
+      "date": "2026-12-31",
+      "player_a": "Dino Prizmic",
+      "player_b": "Aleksandr Shevchenko",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c987856e66ba64f0e67fbbc2182419ac",
+      "date": "2026-12-31",
+      "player_a": "Hubert Hurkacz",
+      "player_b": "Jerome Kym",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c041d71af223b3d774db00f605dcff4d",
+      "date": "2026-12-31",
+      "player_a": "Aliaksandra Sasnovich",
+      "player_b": "Maddison Inglis",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c3729506f4c1033ecda058ebea36b8d0",
+      "date": "2026-12-31",
+      "player_a": "Lizette Cabrera",
+      "player_b": "Kristina Liutova",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "cad780609f1e7a8c3e39ec961d9b5103",
+      "date": "2026-12-31",
+      "player_a": "Jodie Burrage",
+      "player_b": "Kayla Day",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "8a076a166dfa233a2e12348e8441e584",
+      "date": "2026-12-31",
+      "player_a": "Anastasia Zakharova",
+      "player_b": "Irina-Camelia Begu",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c9ef87d49a03599cbbc427db601882ea",
+      "date": "2026-12-31",
+      "player_a": "Oleksandra Oliynykova",
+      "player_b": "Olivia Gadecki",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "3563b723df2292d3b55c20759ab2a97a",
+      "date": "2026-12-31",
+      "player_a": "Polina Kudermetova",
+      "player_b": "Rebecca Sramkova",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "c0633ef37740da3f28edaa1cca776c07",
+      "date": "2026-12-31",
+      "player_a": "Anastasiia Sobolieva",
+      "player_b": "Noma Noha Akugue",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "5930a6538df69f45dabbc1efaf5e58be",
+      "date": "2026-12-31",
+      "player_a": "Zhang Shuai",
+      "player_b": "Storm Hunter",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "aed54ea546a15e8b9f833118dfa26d8d",
+      "date": "2026-12-31",
+      "player_a": "Tahlia Kokkinis",
+      "player_b": "Lucia Bronzetti",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "34e799c281255662390ba81bcf15c1b6",
+      "date": "2026-12-31",
+      "player_a": "Mia Wan",
+      "player_b": "Elizara Yaneva",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "59555e639131a3e049d635fdaec0e88e",
+      "date": "2026-12-31",
+      "player_a": "Maria Timofeeva",
+      "player_b": "Teodora Kostovic",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "281549e4dd4210712e887353a0b15162",
+      "date": "2026-12-31",
+      "player_a": "Jil Teichmann",
+      "player_b": "Katarzyna Kawa",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "de3734df1a2482ee72186e8d14568396",
+      "date": "2026-12-31",
+      "player_a": "Donna Vekic",
+      "player_b": "Yulia Putintseva",
+      "winner": "player_b",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": null
+    },
+    {
+      "fixture_id": "d2b17413d8b016c0d4076a103cec6e97",
+      "date": "2026-12-31",
+      "player_a": "Maja Chwalinska",
+      "player_b": "Belinda Bencic",
+      "winner": "player_a",
+      "surface": "Unknown",
+      "player_a_rank": null,
+      "player_b_rank": 20
     }
   ],
   "milestone_alert_sent": true
